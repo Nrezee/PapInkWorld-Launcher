@@ -95,12 +95,12 @@ namespace Launcher
             }
         }
 
-        private void AnimationDesinstaller()
+        private void AnimationDesinstallerOn()
         {
             BitmapImage myBitMapImage = new BitmapImage();
 
             myBitMapImage.BeginInit();
-            myBitMapImage.UriSource = new Uri("pack://application:,,,/Ressource/trash-can-solid_red.png");
+            myBitMapImage.UriSource = new Uri("pack://application:,,,/Ressource/trash-can-solid_red.png", UriKind.RelativeOrAbsolute);
             myBitMapImage.EndInit();
 
             imgDesinstaller.Source = myBitMapImage;
@@ -126,7 +126,98 @@ namespace Launcher
 
         }
 
+        private void AnimationDesinstallerOff()
+        {
+            BitmapImage myBitMapImage = new BitmapImage();
 
+            myBitMapImage.BeginInit();
+            myBitMapImage.UriSource = new Uri("pack://application:,,,/Ressource/trash-can-solid_white.png", UriKind.RelativeOrAbsolute);
+            myBitMapImage.EndInit();
+
+            imgDesinstaller.Source = myBitMapImage;
+
+            Color couleurFinale = Color.FromRgb(255, 255, 255);
+            var couleur = lblDesinstaller.GetValue(System.Windows.Controls.Label.ForegroundProperty);
+
+            ColorAnimation animation = new ColorAnimation();
+            animation.Duration = new Duration(TimeSpan.FromSeconds(0));
+
+            if (couleur is SolidColorBrush brush)
+            {
+                brush = brush.CloneCurrentValue();
+                lblDesinstaller.Foreground = brush;
+
+                Color CouleurActuelle = brush.Color;
+
+                animation.From = CouleurActuelle;
+                animation.To = couleurFinale;
+
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
+            }
+
+        }
+
+        private void AnimationDossierOn()
+        {
+            BitmapImage myBitMapImage = new BitmapImage();
+
+            myBitMapImage.BeginInit();
+            myBitMapImage.UriSource = new Uri("pack://application:,,,/Ressource/folder-open-solid_yellow.png", UriKind.RelativeOrAbsolute);
+            myBitMapImage.EndInit();
+
+            imgDossier.Source = myBitMapImage;
+
+            Color couleurFinale = Color.FromRgb(255, 212, 59);
+            var couleur = lblOuvrirDossier.GetValue(System.Windows.Controls.Label.ForegroundProperty);
+
+            ColorAnimation animation = new ColorAnimation();
+            animation.Duration = new Duration(TimeSpan.FromSeconds(0));
+
+            if (couleur is SolidColorBrush brush)
+            {
+                brush = brush.CloneCurrentValue();
+                lblOuvrirDossier.Foreground = brush;
+
+                Color CouleurActuelle = brush.Color;
+
+                animation.From = CouleurActuelle;
+                animation.To = couleurFinale;
+
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
+            }
+
+        }
+
+        private void AnimationDossierOff()
+        {
+            BitmapImage myBitMapImage = new BitmapImage();
+
+            myBitMapImage.BeginInit();
+            myBitMapImage.UriSource = new Uri("pack://application:,,,/Ressource/folder-open-solid_white.png", UriKind.RelativeOrAbsolute);
+            myBitMapImage.EndInit();
+
+            imgDossier.Source = myBitMapImage;
+
+            Color couleurFinale = Color.FromRgb(255, 255, 255);
+            var couleur = lblOuvrirDossier.GetValue(System.Windows.Controls.Label.ForegroundProperty);
+
+            ColorAnimation animation = new ColorAnimation();
+            animation.Duration = new Duration(TimeSpan.FromSeconds(0));
+
+            if (couleur is SolidColorBrush brush)
+            {
+                brush = brush.CloneCurrentValue();
+                lblOuvrirDossier.Foreground = brush;
+
+                Color CouleurActuelle = brush.Color;
+
+                animation.From = CouleurActuelle;
+                animation.To = couleurFinale;
+
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
+            }
+
+        }
 
 
 
@@ -154,7 +245,22 @@ namespace Launcher
 
         private void lblDesinstaller_MouseEnter(object sender, MouseEventArgs e)
         {
-            AnimationDesinstaller();
+            AnimationDesinstallerOn();
+        }
+
+        private void lblDesinstaller_MouseLeave(object sender, MouseEventArgs e)
+        {
+            AnimationDesinstallerOff();
+        }
+
+        private void lblOuvrirDossier_MouseEnter(object sender, MouseEventArgs e)
+        {
+            AnimationDossierOn();
+        }
+
+        private void lblOuvrirDossier_MouseLeave(object sender, MouseEventArgs e)
+        {
+            AnimationDossierOff();
         }
     }
 }
