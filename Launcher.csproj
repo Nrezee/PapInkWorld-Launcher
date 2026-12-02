@@ -1,0 +1,167 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Ressource\launcher_icon.ico</ApplicationIcon>
+    <Title>PapInkWorld</Title>
+    <Product>PapInkWorld</Product>
+    <AssemblyName>PapInkWorld</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Fonts\IndieFlower-Regular.ttf" />
+    <None Remove="Fonts\Quicksand-VariableFont_wght.ttf" />
+    <None Remove="Ressource\apercu.png" />
+    <None Remove="Ressource\bars-staggered-solid.png" />
+    <None Remove="Ressource\bars-staggered-solid_white.png" />
+    <None Remove="Ressource\blue_logo.png" />
+    <None Remove="Ressource\circle-arrow-left-solid.png" />
+    <None Remove="Ressource\circle-arrow-right-solid.png" />
+    <None Remove="Ressource\dev_preview_copy.png" />
+    <None Remove="Ressource\discord.png" />
+    <None Remove="Ressource\entry_cave.png" />
+    <None Remove="Ressource\folder-open-solid_white.png" />
+    <None Remove="Ressource\folder-open-solid_yellow.png" />
+    <None Remove="Ressource\fondvideo.mp4" />
+    <None Remove="Ressource\house.png" />
+    <None Remove="Ressource\image_launcher_icon.png" />
+    <None Remove="Ressource\launcher_icon.ico" />
+    <None Remove="Ressource\logo.png" />
+    <None Remove="Ressource\logo_launcher.png" />
+    <None Remove="Ressource\miniature.png" />
+    <None Remove="Ressource\minus-solid.png" />
+    <None Remove="Ressource\nurezee_pfp.png" />
+    <None Remove="Ressource\pixiv.png" />
+    <None Remove="Ressource\pixivv.png" />
+    <None Remove="Ressource\studio_godot_.png" />
+    <None Remove="Ressource\studio_godot_pin.png" />
+    <None Remove="Ressource\studio_gold.png" />
+    <None Remove="Ressource\studio_green.png" />
+    <None Remove="Ressource\studio_pink.png" />
+    <None Remove="Ressource\Timeline.mp4" />
+    <None Remove="Ressource\toyou.mp4" />
+    <None Remove="Ressource\trash-can-solid_red.png" />
+    <None Remove="Ressource\trash-can-solid_white.png" />
+    <None Remove="Ressource\wallpaper.jpg" />
+    <None Remove="Ressource\xmark-solid.png" />
+    <None Remove="Ressource\youtube.png" />
+    <None Remove="Youtube.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Ressource\fondvideo.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Ressource\bars-staggered-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\bars-staggered-solid_white.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\blue_logo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\circle-arrow-left-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\circle-arrow-right-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\folder-open-solid_white.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\folder-open-solid_yellow.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\image_launcher_icon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\launcher_icon.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\logo.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\logo_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\minus-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\studio_godot_.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\studio_godot_pin.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\studio_gold.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\IndieFlower-Regular.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\apercu.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\dev_preview_copy.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\discord.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\miniature.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\nurezee_pfp.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\pixivv.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\studio_green.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\studio_pink.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\trash-can-solid_red.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\trash-can-solid_white.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\xmark-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\youtube.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\Quicksand-VariableFont_wght.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="json\Actualites.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="json\Annonces.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
