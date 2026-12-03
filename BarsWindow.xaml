@@ -338,7 +338,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <Label x:Name="lblVersionDuJeu" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game release : " Grid.Row="0"></Label>
+                                    <Label x:Name="lblVersionDuJeu" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game release : " Grid.Row="0" MouseDoubleClick="lblVersionDuJeu_MouseDoubleClick"></Label>
 
                                     <Label x:Name="lblTaille" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Size : " Grid.Row="1"></Label>
 

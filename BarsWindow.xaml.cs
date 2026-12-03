@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Text;
+using System.Text.Json;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -21,6 +23,9 @@ namespace Launcher
     {
 
         int indice;
+
+        string? nom;
+
         public BarsWindow()
         {
             InitializeComponent();
@@ -219,6 +224,25 @@ namespace Launcher
 
         }
 
+        private async void TestRequeteAPI()
+        {
+            HttpClient client = new HttpClient();
+
+            string url = "https://nurezee.github.io/PapInkWorld/json/main_infos.json";
+
+            string reponse = await client.GetStringAsync(url);
+
+            JsonDocument document = JsonDocument.Parse(reponse);
+            JsonElement racine = document.RootElement;
+
+            double? version = racine.GetProperty("version").GetDouble();
+
+            if (version != null)
+            {
+                lblVersionDuJeu.Content += "  " + version;
+            }
+        }
+
 
 
         private void btnFermer_Click(object sender, RoutedEventArgs e)
@@ -261,6 +285,11 @@ namespace Launcher
         private void lblOuvrirDossier_MouseLeave(object sender, MouseEventArgs e)
         {
             AnimationDossierOff();
+        }
+
+        private void lblVersionDuJeu_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            TestRequeteAPI();
         }
     }
 }
