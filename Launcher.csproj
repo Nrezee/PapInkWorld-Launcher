@@ -11,6 +11,13 @@
     <Product>PapInkWorld</Product>
     <AssemblyName>PapInkWorld</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Authors>Nurezee Studios</Authors>
+    <Copyright>Copyright © 2026 Nurezee Prestations. Tous droits réservés.</Copyright>
+    <Version>0.5.0</Version>
+    <Description>Lanceur officiel regroupant et gérant les jeux développés par Nurezee Studios.</Description>
+    <Company>Nurezee Prestations</Company>
+    <FileVersion>0.5.0</FileVersion>
+    <AssemblyVersion>0.5.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>

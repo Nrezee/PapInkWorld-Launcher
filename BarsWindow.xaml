@@ -299,7 +299,7 @@
                     </Border.Background>
                     <Grid>
                         <Label Content="Main informations" FontSize="24" Height="60" VerticalAlignment="Top" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="White" FontFamily="/Launcher;component/Fonts/#Quicksand"></Label>
-                        <Grid x:Name="grdParametresduJeu" Margin="0,50">
+                        <Grid x:Name="grdParametresduJeu" Margin="0,45">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
@@ -344,9 +344,11 @@
 
                                     <Label x:Name="lblDate" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Installation date : " Grid.Row="2"></Label>
 
-                                    <Label x:Name="lblSession"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Last session : " Grid.Row="3"></Label>
+                                    <Label x:Name="lblVersion"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game file version : " Grid.Row="3"></Label>
 
-                                    <Label x:Name="lblTempsTotal"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Playtime : " Grid.Row="4"></Label>
+                                    <Label x:Name="lblAuteur"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Publisher : " Grid.Row="4"></Label>
+                                    
+                                    <Label x:Name="lblTempsTotal"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Playtime : " Grid.Row="5"></Label>
                                 </Grid>
 
                             </Border>
@@ -357,7 +359,7 @@
 
                             <Label x:Name="lblOuvrirDossier" Margin="0,30"  Foreground="White" FontSize="12" Content="Open folder" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="4" Grid.Column="3" MouseEnter="lblOuvrirDossier_MouseEnter" MouseLeave="lblOuvrirDossier_MouseLeave"></Label>
 
-                            <Border Margin="10,-10" Grid.ColumnSpan="4" Grid.Row="5" BorderBrush="DarkGray" BorderThickness="2" CornerRadius="15">
+                            <Border x:Name="bdrCheminDossier" Margin="10,-10" Grid.ColumnSpan="4" Grid.Row="5" Grid.RowSpan="2" BorderBrush="DarkGray" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
                                     <SolidColorBrush Color="#FF232323" />
                                 </Border.Background>
@@ -370,11 +372,11 @@
                                     </Grid.RowDefinitions>
 
 
-                                    <Label x:Name="lblCheminDuJeu"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Path : C:\Nurezee Studios " Grid.Row="0"></Label>
+                                    <Label x:Name="lblCheminDuJeu"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Path :" Grid.Row="0"></Label>
 
                                     <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Width="170" HorizontalAlignment="Left" Content="Locate game folder : " Grid.Row="1"></Label>
 
-                                    <Border x:Name="bdrLocaliserJeu" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Width="140">
+                                    <Border x:Name="bdrLocaliserJeu" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" BorderBrush="White" BorderThickness="2" CornerRadius="10" Width="140" MouseLeftButtonDown="bdrLocaliserJeu_MouseLeftButtonDown">
                                         <TextBlock Text="Locate again" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" ></TextBlock>
                                     </Border>
                                     <Label Margin="10,0" FontSize="10" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Please, select the folder where the executable is ''... .exe'' " Grid.Row="2"></Label>
@@ -393,7 +395,7 @@
                         <Label Panel.ZIndex="2" Content="Paramètres avancés" FontSize="24" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="White" FontFamily="/Launcher;component/Fonts/#Quicksand">
 
                         </Label>
-                        <Grid x:Name="grdParaGenerales" Margin="0,50">
+                        <Grid x:Name="grdParaGenerales" Margin="0,45">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
@@ -466,7 +468,7 @@
 
                         </Label>
 
-                        <Grid x:Name="grdAPropos" Margin="0,50">
+                        <Grid x:Name="grdAPropos" Margin="0,45">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />

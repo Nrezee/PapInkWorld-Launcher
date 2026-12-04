@@ -56,7 +56,7 @@ namespace Launcher
             BeforeSlideImage();
 
             continuer = true;
-            SlideAuto();
+            //SlideAuto();
         }
 
         private void AnimationBordureOn(Border bordure)
@@ -587,7 +587,7 @@ namespace Launcher
             fleche.BeginAnimation(OpacityProperty, Animation, HandoffBehavior.SnapshotAndReplace);
         }
 
-        private async void SlideAuto()
+        /*private async void SlideAuto()
         {
            
             while (continuer)
@@ -599,7 +599,7 @@ namespace Launcher
                     SlideImagesAnimationL();
                 }
             }
-        }
+        } */
 
         /*private void EffetBordureDemarrer(bool correct, int width, int height, System.Windows.Media.Color couleur, Grid laGrid, int? colonne, int? ligne)
         {
@@ -792,7 +792,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
 
         private void btnPixiv_Click(object sender, RoutedEventArgs e)
@@ -804,7 +804,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
 
         private void btnDiscord_Click(object sender, RoutedEventArgs e)
@@ -816,7 +816,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
 
         private void imgActuelle_MouseEnter(object sender, MouseEventArgs e)
@@ -833,7 +833,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
 
         private void btnReduire_Click(object sender, RoutedEventArgs e)
@@ -860,7 +860,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
 
         private void btnDemarrer_Click(object sender, RoutedEventArgs e)
@@ -872,7 +872,7 @@ namespace Launcher
             infos.FileName = url;
             infos.UseShellExecute = true;
 
-            Process lancer = Process.Start(infos);
+            Process.Start(infos);
         }
     }
 }

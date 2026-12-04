@@ -13,6 +13,10 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Microsoft.Win32;
+using System.IO;
+using System.Diagnostics;
+
 
 namespace Launcher
 {
@@ -24,7 +28,8 @@ namespace Launcher
 
         int indice;
 
-        string? nom;
+        string PapInkWorldexe;
+        
 
         public BarsWindow()
         {
@@ -224,7 +229,7 @@ namespace Launcher
 
         }
 
-        private async void TestRequeteAPI()
+        private async void RecupererVersionDisponible()
         {
             HttpClient client = new HttpClient();
 
@@ -239,7 +244,93 @@ namespace Launcher
 
             if (version != null)
             {
-                lblVersionDuJeu.Content += "  " + version;
+                lblVersionDuJeu.Content = $"Game release : {version}";
+            }
+        }
+
+        private void OuvrirDossier()
+        {
+            try
+            {
+                OpenFolderDialog dialog = new OpenFolderDialog();
+
+                dialog.Multiselect = false;
+                dialog.Title = "Select a folder";
+
+                bool? result = dialog.ShowDialog();
+
+                if (result == true)
+                {
+                    string dossierChemin = dialog.FolderName;
+                    string dossierNom = dialog.SafeFolderName;
+
+                    string[] Fichiers = Directory.GetFiles(dossierChemin);
+
+                    foreach (string fichier in Fichiers)
+                    {
+                        if (fichier.Contains("PapInkWorld"))
+                        {    
+                            string extension = System.IO.Path.GetExtension(fichier);
+                        
+                            if (extension == ".exe")
+                            {
+                                PapInkWorldexe = fichier;
+                                PapInkWorldInfos();
+                                AnimationLocaliserJeu("#48ff00", bdrLocaliserJeu);
+                                AnimationLocaliserJeu("#48ff00", bdrCheminDossier);
+                            }
+
+                        }
+                    }
+                }
+
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void PapInkWorldInfos()
+        {
+            RecupererVersionDisponible();
+
+            FileInfo fichier = new FileInfo(PapInkWorldexe);
+
+            double tailleMB = Math.Round(fichier.Length / (1024.0 * 1024.0), 2);
+            double tailleGB = Math.Round(fichier.Length / (1024.0 * 1024.0 * 1024.0), 2);
+
+            DateTime date = fichier.CreationTime.Date;
+
+            string? version = FileVersionInfo.GetVersionInfo(PapInkWorldexe).FileVersion;
+            string? publisher = FileVersionInfo.GetVersionInfo(PapInkWorldexe).CompanyName;
+
+            lblTaille.Content = $"Size : {tailleMB} MB / {tailleGB} GB";
+            lblDate.Content = $"Installation date : {date}";
+            lblVersion.Content = "Game file version : " + version;
+            lblAuteur.Content = "Publishier : " + publisher;
+            lblCheminDuJeu.Content = PapInkWorldexe;
+
+        }
+
+        private void AnimationLocaliserJeu(string couleur, Border bordure)
+        {
+            Color couleurFinale = (Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
+            var temp = bordure.GetValue(Border.BorderBrushProperty);
+
+            ColorAnimation animation = new ColorAnimation();
+            animation.Duration = new Duration(TimeSpan.FromSeconds(0.25));
+
+            if (temp is SolidColorBrush brush)
+            {
+                brush = brush.CloneCurrentValue();
+                bordure.BorderBrush = brush;
+                var couleurActuelle = brush.Color;
+
+                animation.From = couleurActuelle;
+                animation.To = couleurFinale;
+
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
             }
         }
 
@@ -289,7 +380,14 @@ namespace Launcher
 
         private void lblVersionDuJeu_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            TestRequeteAPI();
+            
+        }
+
+        private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            AnimationLocaliserJeu("#A9A9A9", bdrLocaliserJeu);
+            AnimationLocaliserJeu("#A9A9A9", bdrCheminDossier);
+            OuvrirDossier();
         }
     }
 }
