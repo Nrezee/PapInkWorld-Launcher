@@ -29,6 +29,10 @@ namespace Launcher
         int indice;
 
         string PapInkWorldexe;
+
+        string dossierChemin, dossierNom;
+
+        string[] Fichiers;
         
 
         public BarsWindow()
@@ -261,10 +265,10 @@ namespace Launcher
 
                 if (result == true)
                 {
-                    string dossierChemin = dialog.FolderName;
-                    string dossierNom = dialog.SafeFolderName;
+                    dossierChemin = dialog.FolderName;
+                    dossierNom = dialog.SafeFolderName;
 
-                    string[] Fichiers = Directory.GetFiles(dossierChemin);
+                    Fichiers = Directory.GetFiles(dossierChemin);
 
                     foreach (string fichier in Fichiers)
                     {
@@ -313,6 +317,71 @@ namespace Launcher
 
         }
 
+        private async void Desinstaller()
+        {
+            MessageBoxResult resultat = MessageBox.Show("Do you want to uninstall the game folder and all the files that it contains ?", "Uninstall", MessageBoxButton.OKCancel);
+            
+            if (resultat == MessageBoxResult.OK)
+            {
+                ProgressBar progression = new ProgressBar();
+                progression.Width = 400;
+                progression.Height = 20;
+                progression.Minimum = 0;
+                progression.Maximum = 100;
+                progression.Value = 0;
+                progression.Orientation = Orientation.Horizontal;
+                MainGrid.Children.Add(progression);
+                Grid.SetZIndex(progression, 100);
+                progression.HorizontalAlignment = HorizontalAlignment.Center;
+                progression.VerticalAlignment = VerticalAlignment.Center;
+                
+
+                IProgress<int> progress = new Progress<int>();
+                
+                ((Progress<int>)progress).ProgressChanged += (sender, value) =>
+                {
+                    progression.Value = value;
+                };
+
+                int totalFichiers = Fichiers.Count();
+                int i = 1;
+
+                await Task.Run(() =>
+                {
+                    foreach (string fichier in Fichiers)
+                    {
+                        FileInfo temp = new FileInfo(fichier);
+
+                        temp.Delete();
+
+                        int valeur = (int)(i * 100.0 / totalFichiers);
+
+                        i++;
+
+                        progress.Report(valeur);
+                    }
+
+                    List<string> lesFichiers = new List<string>(Fichiers);
+                    lesFichiers.Clear();
+
+
+
+                    if (lesFichiers.Count() == 0)
+                    {
+                        MainGrid.Children.Remove(progression);
+                        Directory.Delete(dossierChemin, true);
+
+                        MessageBox.Show("Uninstallation done ! You are still able to download the game again.", "Completed", MessageBoxButton.OK);
+
+                    }
+                });
+
+                
+            }
+        
+        }
+
+        
         private void AnimationLocaliserJeu(string couleur, Border bordure)
         {
             Color couleurFinale = (Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
@@ -381,6 +450,11 @@ namespace Launcher
         private void lblVersionDuJeu_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             
+        }
+
+        private void lblDesinstaller_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            Desinstaller();
         }
 
         private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
