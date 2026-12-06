@@ -40,6 +40,10 @@
     <None Remove="Ressource\launcher_icon.ico" />
     <None Remove="Ressource\logo.png" />
     <None Remove="Ressource\logo_launcher.png" />
+    <None Remove="Ressource\message-regular.png" />
+    <None Remove="Ressource\message-solid-gray.png" />
+    <None Remove="Ressource\message-solid-grey.png" />
+    <None Remove="Ressource\message-solid.png" />
     <None Remove="Ressource\miniature.png" />
     <None Remove="Ressource\minus-solid.png" />
     <None Remove="Ressource\nurezee_pfp.png" />
@@ -98,6 +102,15 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\logo_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\message-regular.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\message-solid-gray.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\message-solid.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\minus-solid.png">

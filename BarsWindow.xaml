@@ -323,7 +323,7 @@
 
                             <Image x:Name="imgDesinstaller" RenderOptions.BitmapScalingMode="HighQuality" Opacity="1" Source="/Ressource/trash-can-solid_white.png" Width="30" Height="30" Grid.Column="2" Margin="20,0, 0, 0" HorizontalAlignment="Right"/>
 
-                            <Label x:Name="lblDesinstaller"  Margin="0,30"  Foreground="White" FontSize="12" Content="Uninstall" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="3" MouseEnter="lblDesinstaller_MouseEnter" MouseLeave="lblDesinstaller_MouseLeave" MouseDoubleClick="lblDesinstaller_MouseDoubleClick"></Label>
+                            <Label x:Name="lblDesinstaller" IsEnabled="False"  Margin="0,30"  Foreground="White" FontSize="12" Content="Uninstall" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="3" MouseEnter="lblDesinstaller_MouseEnter" MouseLeave="lblDesinstaller_MouseLeave" MouseDoubleClick="lblDesinstaller_MouseDoubleClick"></Label>
 
                             <Border Margin="10,-10" Grid.ColumnSpan="4" Grid.Row="1" BorderBrush="DarkGray" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
@@ -373,7 +373,7 @@
                                     </Grid.RowDefinitions>
 
 
-                                    <Label x:Name="lblCheminDuJeu"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Path :" Grid.Row="0"></Label>
+                                    <Label x:Name="lblCheminDuJeu"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Path : None" Grid.Row="0"></Label>
 
                                     <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Width="170" HorizontalAlignment="Left" Content="Locate game folder : " Grid.Row="1"></Label>
 

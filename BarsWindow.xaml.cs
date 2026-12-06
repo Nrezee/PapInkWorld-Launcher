@@ -1,9 +1,12 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
-using System.Reflection.Emit;
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Security.Policy;
 using System.Text;
 using System.Text.Json;
-using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -13,9 +16,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Microsoft.Win32;
-using System.IO;
-using System.Diagnostics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace Launcher
@@ -98,6 +99,33 @@ namespace Launcher
 
                 ShowSection();
             } 
+
+        }
+
+        private void AnimationCouleur(Border section)
+        {
+            Color couleurFinale = Color.FromRgb(236, 33, 33); ;
+            couleurFinale = Colors.Red;
+
+            var couleur = section.GetValue(Border.BorderBrushProperty);
+
+            ColorAnimation animation = new ColorAnimation();
+            animation.Duration = new Duration(TimeSpan.FromSeconds(0.20));
+
+            if (couleur is SolidColorBrush brush)
+            {
+                brush = brush.CloneCurrentValue();
+                section.BorderBrush = brush;
+                Color couleurActuelle = brush.Color;
+                animation.From = couleurActuelle;
+                animation.To = couleurFinale;
+
+                brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
+
+                indice = 1;
+
+                ShowSection();
+            }
 
         }
 
@@ -282,9 +310,18 @@ namespace Launcher
                                 PapInkWorldInfos();
                                 AnimationLocaliserJeu("#48ff00", bdrLocaliserJeu);
                                 AnimationLocaliserJeu("#48ff00", bdrCheminDossier);
+                                lblDesinstaller.IsEnabled = true;
                             }
 
                         }
+                    }
+
+                    if (!dossierNom.Contains("Nurezee Studios"))
+                    {
+                        lblDesinstaller.IsEnabled = false;
+                        PapInkWorldInfosNone();
+                        AnimationCouleur(bdrLocaliserJeu);
+                        AnimationCouleur(bdrCheminDossier);
                     }
                 }
 
@@ -317,11 +354,25 @@ namespace Launcher
 
         }
 
+        private void PapInkWorldInfosNone()
+        {
+            lblTaille.Content = "Size :";
+            lblDate.Content = $"Installation date : ";
+            lblVersion.Content = "Game file version : ";
+            lblAuteur.Content = "Publishier : ";
+            lblCheminDuJeu.Content = "Path : None";
+        }
+
         private async void Desinstaller()
         {
-            MessageBoxResult resultat = MessageBox.Show("Do you want to uninstall the game folder and all the files that it contains ?", "Uninstall", MessageBoxButton.OKCancel);
+            var dialogWindow = new Dialog("Uninstall confirmation ?", null, $"> Do you want to uninstall the game folder{Environment.NewLine}and all the files that it contains ?");
+            dialogWindow.Owner = this;
+            dialogWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             
-            if (resultat == MessageBoxResult.OK)
+
+            bool? resultat = dialogWindow.ShowDialog();
+
+            if (resultat == true)
             {
                 ProgressBar progression = new ProgressBar();
                 progression.Width = 400;
@@ -345,6 +396,8 @@ namespace Launcher
 
                 int totalFichiers = Fichiers.Count();
                 int i = 1;
+                bool completed = false;
+                
 
                 await Task.Run(() =>
                 {
@@ -368,15 +421,21 @@ namespace Launcher
 
                     if (lesFichiers.Count() == 0)
                     {
-                        MainGrid.Children.Remove(progression);
                         Directory.Delete(dossierChemin, true);
-
-                        MessageBox.Show("Uninstallation done ! You are still able to download the game again.", "Completed", MessageBoxButton.OK);
-
+                        completed = true;
                     }
                 });
 
-                
+                if (completed)
+                {
+                    MainGrid.Children.Remove(progression);
+                    var dialogResultWindow = new Dialog("Completed", "#48ff00", $"> Uninstallation done !{Environment.NewLine}You are still able to download the game again.");
+                    dialogResultWindow.Owner = this;
+                    dialogResultWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    dialogResultWindow.ShowDialog();
+                    lblDesinstaller.IsEnabled = false;
+
+                }
             }
         
         }
