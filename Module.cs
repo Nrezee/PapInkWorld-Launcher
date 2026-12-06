@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Launcher
 {
-    class Modules
+    internal class Module
     {
     }
 }

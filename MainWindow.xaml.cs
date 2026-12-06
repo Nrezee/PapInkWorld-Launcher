@@ -30,11 +30,11 @@ namespace Launcher
 
         private Border BordureBtnAfficherPlus = new Border();
 
-        string? info1Actualites;
-        string? info2Actualites;
+        public static string? info1Actualites;
+        public static string? info2Actualites;
 
-        string? info1Annonces;
-        string? info2Annonces;
+        public static string? info1Annonces;
+        public static string? info2Annonces;
 
         bool continuer;
 
@@ -47,165 +47,15 @@ namespace Launcher
 
             fondVideo.Play();
 
-            RecupActualites();
-            RecupAnnonces();
+            API.RecupActualites();
+            API.RecupAnnonces();
 
             lblAnnonces_MouseDoubleClick(null, null);
-
 
             BeforeSlideImage();
 
             continuer = true;
-            //SlideAuto();
-        }
-
-        private void AnimationBordureOn(Border bordure)
-        {
-            
-            DoubleAnimation animationBodrureOn = new DoubleAnimation();
-
-            double debut = (double)(bordure.GetValue(UIElement.OpacityProperty));
-            animationBodrureOn.From = debut;
-            animationBodrureOn.To = 1.0;
-            animationBodrureOn.Duration = new Duration(TimeSpan.FromSeconds(0.5));
-            animationBodrureOn.AutoReverse = false;
-
-            Storyboard laStoryBoardOn = new Storyboard();
-
-            laStoryBoardOn.Children.Add(animationBodrureOn);
-
-            Storyboard.SetTarget(animationBodrureOn, bordure);
-            Storyboard.SetTargetProperty(animationBodrureOn, new PropertyPath("Opacity"));
-
-            laStoryBoardOn.Begin(this);
-        }
-
-        private void AnimationBordureOff(Border bordure)
-        {
-            DoubleAnimation animationBordureOff = new DoubleAnimation();
-
-            double debut = (double)(bordure.GetValue(UIElement.OpacityProperty));
-            animationBordureOff.From = debut;
-            animationBordureOff.To = 0;
-            animationBordureOff.Duration = new Duration(TimeSpan.FromSeconds(0.5));
-            animationBordureOff.AutoReverse = false;
-
-            Storyboard laStoryBoardOff = new Storyboard();
-
-            laStoryBoardOff.Children.Add(animationBordureOff);
-
-            Storyboard.SetTarget(animationBordureOff, bordure);
-            Storyboard.SetTargetProperty(animationBordureOff, new PropertyPath("Opacity"));
-
-            laStoryBoardOff.Begin(this);
-
-        }
-
-        private void AnimationOnBdrDemarrer(Border bordure, string couleur)
-        {
-            ColorAnimation animationBtnDemarrer = new ColorAnimation();
-            object brush = bordure.GetValue(Border.BackgroundProperty);
-            var couleurFinale = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-
-            try
-            {
-
-                if (brush is SolidColorBrush solidBrush)
-                {
-                    solidBrush = solidBrush.CloneCurrentValue();
-                    bordure.Background = solidBrush;
-                    var couleurDepart = solidBrush.Color;
-                    
-                    animationBtnDemarrer.From = couleurDepart;
-                    animationBtnDemarrer.To = couleurFinale;
-                    animationBtnDemarrer.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                    solidBrush.BeginAnimation(SolidColorBrush.ColorProperty, animationBtnDemarrer, HandoffBehavior.SnapshotAndReplace);
-                }
-            }
-            catch { };
-
-        }
-
-        private void AnimationOutBdrDemarrer(Border bordure, string couleur)
-        {
-            ColorAnimation animationBtnDemarrer = new ColorAnimation();
-            object brush = bordure.GetValue(Border.BackgroundProperty);
-            var couleurFinale = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-
-            try
-            {
-
-                if (brush is SolidColorBrush solidBrush)
-                {
-                    solidBrush = solidBrush.CloneCurrentValue();
-                    bordure.Background = solidBrush;
-                    var couleurDepart = solidBrush.Color;
-
-                    animationBtnDemarrer.From = couleurDepart;
-                    animationBtnDemarrer.To = couleurFinale;
-                    animationBtnDemarrer.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                    solidBrush.BeginAnimation(SolidColorBrush.ColorProperty, animationBtnDemarrer, HandoffBehavior.SnapshotAndReplace);
-                }
-            }
-            catch { }
-            ;
-
-        }
-
-        private void AnimationOnBtnDemarrer(Button bouton, string couleur)
-        {
-            ColorAnimation animationBtnDemarrer = new ColorAnimation();
-            object brush = bouton.GetValue(Button.ForegroundProperty);
-            var couleurFinale = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-
-            try
-            {
-
-                if (brush is SolidColorBrush solidBrush)
-                {
-                    solidBrush = solidBrush.CloneCurrentValue();
-                    bouton.Foreground = solidBrush;
-                    var couleurDepart = solidBrush.Color;
-
-                    animationBtnDemarrer.From = couleurDepart;
-                    animationBtnDemarrer.To = couleurFinale;
-                    animationBtnDemarrer.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                    solidBrush.BeginAnimation(SolidColorBrush.ColorProperty, animationBtnDemarrer, HandoffBehavior.SnapshotAndReplace);
-                }
-            }
-            catch { }
-            ;
-
-        }
-
-        private void AnimationOutBtnDemarrer(Button bouton, string couleur)
-        {
-            ColorAnimation animationBtnDemarrer = new ColorAnimation();
-            object brush = bouton.GetValue(Button.ForegroundProperty);
-            var couleurFinale = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-
-            try
-            {
-
-                if (brush is SolidColorBrush solidBrush)
-                {
-                    solidBrush = solidBrush.CloneCurrentValue();
-                    bouton.Foreground = solidBrush;
-                    var couleurDepart = solidBrush.Color;
-
-                    animationBtnDemarrer.From = couleurDepart;
-                    animationBtnDemarrer.To = couleurFinale;
-                    animationBtnDemarrer.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                    solidBrush.BeginAnimation(SolidColorBrush.ColorProperty, animationBtnDemarrer, HandoffBehavior.SnapshotAndReplace);
-                }
-            }
-            catch { }
-            ;
-
+            SlideAuto();
         }
 
 
@@ -217,7 +67,7 @@ namespace Launcher
             BordureGrdFermer.BorderThickness = new Thickness(1);
             BordureGrdFermer.CornerRadius = new CornerRadius(5);
             BordureGrdFermer.BorderBrush = new SolidColorBrush(couleur);
-            BordureGrdFermer.Opacity = 0;
+            BordureGrdFermer.Opacity = 0;   
             Panel.SetZIndex(BordureGrdFermer, -1);
 
             
@@ -246,11 +96,11 @@ namespace Launcher
 
             if(correct)
             {
-                AnimationBordureOn(BordureGrdFermer);
+                Modules.AnimationBdrOpacity(BordureGrdFermer, 1.0);
             }
             else
             {
-                AnimationBordureOff(BordureGrdFermer);
+                Modules.AnimationBdrOpacity(BordureGrdFermer, 0.0);
             }
         }
 
@@ -292,11 +142,11 @@ namespace Launcher
 
             if (correct)
             {
-                AnimationBordureOn(BordureGrdLiens);
+                Modules.AnimationBdrOpacity(BordureGrdLiens, 1.0);
             }
             else
             {
-                AnimationBordureOff(BordureGrdLiens);
+                Modules.AnimationBdrOpacity(BordureGrdLiens, 0.0);
             }
         }
 
@@ -340,129 +190,16 @@ namespace Launcher
 
             if (correct)
             {
-                AnimationBordureOn(BordureBtnAfficherPlus);
+                Modules.AnimationBdrOpacity(BordureBtnAfficherPlus, 1.0);
             }
             else
             {
-                AnimationBordureOff(BordureBtnAfficherPlus);
+                Modules.AnimationBdrOpacity(BordureBtnAfficherPlus, 0.0);
             }
         }
 
-        private void RecupActualites()
-        {
-            string jsonActualites = File.ReadAllText("json/Actualites.json");
+        
 
-            JsonDocument docActualites = JsonDocument.Parse(jsonActualites);
-
-            JsonElement racine = docActualites.RootElement;
-
-            info1Actualites = racine.GetProperty("Info_1").GetString();
-            info2Actualites = racine.GetProperty("Info_2").GetString();
-        }
-
-        private void RecupAnnonces()
-        {
-            string jsonAnnonces = File.ReadAllText("json/Annonces.json");
-
-            JsonDocument docAnnonces = JsonDocument.Parse(jsonAnnonces);
-
-            JsonElement racine = docAnnonces.RootElement;
-
-            info1Annonces = racine.GetProperty("Info_1").GetString();
-            info2Annonces = racine.GetProperty("Info_2").GetString();
-        }
-
-        private void AfficherActualites(Label Actualites)
-        {
-            SolidColorBrush couleurFinale = new SolidColorBrush(Colors.White);
-            object brush = Actualites.GetValue(Label.ForegroundProperty);
-
-            ColorAnimation AnimationlblActu = new ColorAnimation();
-
-            if (brush is SolidColorBrush couleurDepart)
-            {
-                couleurDepart = couleurDepart.CloneCurrentValue();
-                Actualites.Foreground = couleurDepart;
-
-                AnimationlblActu.From = couleurDepart.Color;
-                AnimationlblActu.To = couleurFinale.Color;
-                AnimationlblActu.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                couleurDepart.BeginAnimation(SolidColorBrush.ColorProperty, AnimationlblActu, HandoffBehavior.SnapshotAndReplace);
-                
-            }
-
-            lblInfo1.Content = "Info : " + info1Actualites;
-            lblInfo2.Content = "Info : " + info2Actualites;
-        }
-
-        private void AfficherAnnonces(Label Annonces)
-        {
-            SolidColorBrush couleurFinale = new SolidColorBrush(Colors.White);
-            object brush = Annonces.GetValue(Label.ForegroundProperty);
-
-            ColorAnimation AnimationlblActu = new ColorAnimation();
-
-            if (brush is SolidColorBrush couleurDepart)
-            {
-                couleurDepart = couleurDepart.CloneCurrentValue();
-                Annonces.Foreground = couleurDepart;
-
-                AnimationlblActu.From = couleurDepart.Color;
-                AnimationlblActu.To = couleurFinale.Color;
-                AnimationlblActu.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                couleurDepart.BeginAnimation(SolidColorBrush.ColorProperty, AnimationlblActu, HandoffBehavior.SnapshotAndReplace);
-
-            }
-
-            lblInfo1.Content = "Info : " + info1Annonces;
-            lblInfo2.Content = "Info : " + info2Annonces;
-        }
-
-        private void MasquerActualites(Label Annonces)
-        {
-            System.Windows.Media.Color couleurFinale  = Colors.DarkGray;
-            object brush = Annonces.GetValue(Label.ForegroundProperty);
-
-            ColorAnimation AnimationlblActu = new ColorAnimation();
-
-            if (brush is SolidColorBrush couleurDepart)
-            {
-                couleurDepart = couleurDepart.CloneCurrentValue();
-                Annonces.Foreground = couleurDepart;
-
-                AnimationlblActu.From = couleurDepart.Color;
-                AnimationlblActu.To = couleurFinale;
-                AnimationlblActu.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                couleurDepart.BeginAnimation(SolidColorBrush.ColorProperty, AnimationlblActu, HandoffBehavior.SnapshotAndReplace);
-
-            }
-
-        }
-
-        private void MasquerAnnonces(Label Annonces)
-        {
-            System.Windows.Media.Color couleurFinale = Colors.DarkGray;
-            object brush = Annonces.GetValue(Label.ForegroundProperty);
-
-            ColorAnimation AnimationlblActu = new ColorAnimation();
-
-            if (brush is SolidColorBrush couleurDepart)
-            {
-                couleurDepart = couleurDepart.CloneCurrentValue();
-                Annonces.Foreground = couleurDepart;
-
-                AnimationlblActu.From = couleurDepart.Color;
-                AnimationlblActu.To = couleurFinale;
-                AnimationlblActu.Duration = new Duration(TimeSpan.FromSeconds(0.35));
-
-                couleurDepart.BeginAnimation(SolidColorBrush.ColorProperty, AnimationlblActu, HandoffBehavior.SnapshotAndReplace);
-
-            }
-
-        }
 
         private void BeforeSlideImage()
         {
@@ -587,7 +324,7 @@ namespace Launcher
             fleche.BeginAnimation(OpacityProperty, Animation, HandoffBehavior.SnapshotAndReplace);
         }
 
-        /*private async void SlideAuto()
+        private async void SlideAuto()
         {
            
             while (continuer)
@@ -599,56 +336,9 @@ namespace Launcher
                     SlideImagesAnimationL();
                 }
             }
-        } */
+        }
 
-        /*private void EffetBordureDemarrer(bool correct, int width, int height, System.Windows.Media.Color couleur, Grid laGrid, int? colonne, int? ligne)
-        {
-
-            BordureBtnDemarrer.Width = width;
-            BordureBtnDemarrer.Height = height;
-            BordureBtnDemarrer.BorderThickness = new Thickness(2);
-            BordureBtnDemarrer.BorderBrush = new SolidColorBrush(couleur);
-            BordureBtnDemarrer.Background = new SolidColorBrush(couleur);
-            BordureBtnDemarrer.Opacity = 0;
-            BordureBtnDemarrer.Margin = new Thickness(30, 0, 0, 0);
-            BordureBtnDemarrer.CornerRadius = new CornerRadius(20.0);
-            Panel.SetZIndex(BordureBtnDemarrer, -1);
-
-
-
-            try
-            {
-                if (laGrid != null && colonne != null && colonne >= 0 && ligne != null && ligne >= 0)
-                {
-                    if (!laGrid.Children.Contains(BordureBtnDemarrer))
-                    {
-                        laGrid.Children.Add(BordureBtnDemarrer);
-                    }
-
-                    int column = colonne ?? 0;
-                    int row = ligne ?? 0;
-
-                    Grid.SetColumn(BordureBtnDemarrer, column);
-                    Grid.SetRow(BordureBtnDemarrer, row);
-
-
-                    this.RegisterName(BordureBtnDemarrer.Name, BordureBtnDemarrer);
-
-
-                }
-            }
-            catch { }
-
-            if (correct)
-            {
-                AnimationBordureOn(BordureBtnDemarrer);
-            }
-            else
-            {
-                AnimationBordureOff(BordureBtnDemarrer);
-            }
-        } */
-
+        
         private void btnReduire_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureFermer(true, 40, 40, Colors.White, grdBarreFermer, 0, 0);
@@ -723,26 +413,30 @@ namespace Launcher
 
         private void btnDemarrer_MouseEnter(object sender, MouseEventArgs e)
         {
-            AnimationOnBdrDemarrer(bdrDemarrer, "#212429");
-            AnimationOnBtnDemarrer(btnDemarrer, "#FFDC8A7C");
+            Modules.AnimationBdrBGProperty(bdrDemarrer, "#212429");
+            Modules.AnimationBtnFRGProperty(btnDemarrer, "#FFDC8A7C");
         }
 
         private void btnDemarrer_MouseLeave(object sender, MouseEventArgs e)
         {
-            AnimationOutBdrDemarrer(bdrDemarrer, "#FFDC8A7C");
-            AnimationOutBtnDemarrer(btnDemarrer, "#212429");
+            Modules.AnimationBdrBGProperty(bdrDemarrer, "#FFDC8A7C");
+            Modules.AnimationBtnFRGProperty(btnDemarrer, "#212429");
         }
 
         private void lblAnnonces_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            AfficherAnnonces(lblAnnonces);
-            MasquerActualites(lblActualites);
+            Modules.AnimationLblFRGProperty(lblAnnonces, Colors.White, false);
+            Modules.AnimationLblFRGProperty(lblActualites, Colors.DarkGray, false);
+            lblInfo1.Content = "Info : " + info1Annonces;
+            lblInfo2.Content = "Info : " + info2Annonces;
         }
 
         private void lblActualites_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            AfficherActualites(lblActualites);
-            MasquerAnnonces(lblAnnonces);
+            Modules.AnimationLblFRGProperty(lblActualites, Colors.White, false);
+            Modules.AnimationLblFRGProperty(lblAnnonces, Colors.DarkGray, false);
+            lblInfo1.Content = "Info : " + info1Actualites;
+            lblInfo2.Content = "Info : " + info2Actualites;
         }
 
         private void btnLFleche_Click(object sender, RoutedEventArgs e)
@@ -776,7 +470,7 @@ namespace Launcher
 
         private void btnAfficherPlus_Click(object sender, RoutedEventArgs e)
         {
-            var window = new BarsWindow();
+            var window = new SettingsandInfos();
             window.Owner = this;
             
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -788,53 +482,48 @@ namespace Launcher
         {
             var url = ("https://www.youtube.com/@nrezee");
 
-            ProcessStartInfo infos = new ProcessStartInfo();
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
+            API.LiensdeRedirection(url);
         }
 
         private void btnPixiv_Click(object sender, RoutedEventArgs e)
         {
             var url = ("https://www.pixiv.net/en/artworks/139788544");
 
-            ProcessStartInfo infos = new ProcessStartInfo();
-
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
+            API.LiensdeRedirection(url);
         }
 
         private void btnDiscord_Click(object sender, RoutedEventArgs e)
         {
             var url = ("https://discord.gg/eSqbtXdZ6");
 
-            ProcessStartInfo infos = new ProcessStartInfo();
 
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
+            API.LiensdeRedirection(url);
         }
 
+        private void BtnPFP_Click(object sender, RoutedEventArgs e)
+        {
+            var url = ("https://github.com/Nurezee");
+
+            API.LiensdeRedirection(url);
+        }
+
+        private void btnDemarrer_Click(object sender, RoutedEventArgs e)
+        {
+            var url = ("https://nurezee.github.io/PapInkWorld/html/info.html");
+
+            API.LiensdeRedirection(url);
+        }
+        private void imgActuelle_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var url = ("https://nurezee.github.io/PapInkWorld/");
+
+            API.LiensdeRedirection(url);
+        }
         private void imgActuelle_MouseEnter(object sender, MouseEventArgs e)
         {
             imgActuelle.Cursor = Cursors.Hand;
         }
 
-        private void imgActuelle_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            var url = ("https://nurezee.github.io/PapInkWorld/");
-
-            ProcessStartInfo infos = new ProcessStartInfo();
-
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
-        }
 
         private void btnReduire_Click(object sender, RoutedEventArgs e)
         {
@@ -852,28 +541,6 @@ namespace Launcher
             this.DragMove();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            var url = ("https://github.com/Nurezee");
-
-            ProcessStartInfo infos = new ProcessStartInfo();
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
-        }
-
-        private void btnDemarrer_Click(object sender, RoutedEventArgs e)
-        {
-            var url = ("https://nurezee.github.io/PapInkWorld/html/info.html");
-
-            ProcessStartInfo infos = new ProcessStartInfo();
-
-            infos.FileName = url;
-            infos.UseShellExecute = true;
-
-            Process.Start(infos);
-        }
     }
 }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,80 +19,27 @@ namespace Launcher
     /// </summary>
     public partial class Dialog : Window
     {
-        public Dialog(string process, string? couleur, string message)
+        public Dialog(string process, Color couleur, string message, bool CancelisEnabled)
         {
             InitializeComponent();
 
             lblTypeMS.Content = process;
             lblMessMS.Content = message;
 
-            if (couleur != null)
+            if (CancelisEnabled)
+            {
+                btnCancel.IsEnabled = true;
+
+            }
+            else
             {
                 btnCancel.IsEnabled = false;
-                AnimationCouleurBordure(couleur, MainBdr);
-                AnimationCouleurLigne(couleur, lgnSeparerMS);
-                AnimationCouleurLigne(couleur, lgnSeparerMStwo);
             }
-        }
 
-        private void AnimationCouleurBordure(string? couleur, Border bordure)
-        {
+            Modules.AnimationLgnStrokeProperty(lgnSeparerMS, couleur);
+            Modules.AnimationLgnStrokeProperty(lgnSeparerMStwo, couleur);
+            Modules.AnimationBdrBBrushProperty(MainBdr, couleur);
             
-                Color couleurFinale = (Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-                var temp = bordure.GetValue(Border.BorderBrushProperty);
-
-                ColorAnimation animation = new ColorAnimation();
-                animation.Duration = new Duration(TimeSpan.FromSeconds(0.25));
-
-                if (temp is SolidColorBrush brush)
-                {
-                    brush = brush.CloneCurrentValue();
-                    bordure.BorderBrush = brush;
-                    var couleurActuelle = brush.Color;
-
-                    animation.From = couleurActuelle;
-                    animation.To = couleurFinale;
-
-                    brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
-                }
-            
-
-        }
-        private void AnimationCouleurLigne(string? couleur, Line ligne)
-        {
-            
-                Color couleurFinale = (Color)System.Windows.Media.ColorConverter.ConvertFromString(couleur);
-                var temp = ligne.GetValue(Line.StrokeProperty);
-
-                ColorAnimation animation = new ColorAnimation();
-                animation.Duration = new Duration(TimeSpan.FromSeconds(0.25));
-
-                if (temp is SolidColorBrush brush)
-                {
-                    brush = brush.CloneCurrentValue();
-                    ligne.Stroke = brush;
-                    var couleurActuelle = brush.Color;
-
-                    animation.From = couleurActuelle;
-                    animation.To = couleurFinale;
-
-                    brush.BeginAnimation(SolidColorBrush.ColorProperty, animation, HandoffBehavior.SnapshotAndReplace);
-                }
-            
-        }
-
-        private void AnimationOpaciteBouton(double opaciteFinale, Button bouton)
-        {
-            
-            double opaciteActuelle = (double)(bouton.GetValue(Border.OpacityProperty));
-
-            DoubleAnimation animation = new DoubleAnimation();
-            animation.From = opaciteActuelle;
-            animation.To = opaciteFinale;
-            animation.Duration = new Duration(TimeSpan.FromSeconds(0.20));
-
-            bouton.BeginAnimation(Border.OpacityProperty, animation, HandoffBehavior.SnapshotAndReplace);
-
         }
 
         private void FermerFenetre()
@@ -102,7 +50,6 @@ namespace Launcher
         private void btnOK_Click(object sender, RoutedEventArgs e)
         {
             
-
             if (btnCancel.IsEnabled)
             {
                 DialogResult = true;
@@ -113,6 +60,7 @@ namespace Launcher
                 FermerFenetre();
             }
         }
+
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
@@ -121,23 +69,23 @@ namespace Launcher
 
         private void btnOK_MouseEnter(object sender, MouseEventArgs e)
         {
-            AnimationOpaciteBouton(1.0, btnOK);
+            Modules.AnimationBtnOpacityProperty(1.0, btnOK);
         }
 
         private void btnOK_MouseLeave(object sender, MouseEventArgs e)
         {
-            AnimationOpaciteBouton(0.7, btnOK);
+            Modules.AnimationBtnOpacityProperty(0.7, btnOK);
         }
 
 
         private void btnCancel_MouseEnter(object sender, MouseEventArgs e)
         {
-            AnimationOpaciteBouton(1.0, btnCancel);
+            Modules.AnimationBtnOpacityProperty(1.0, btnCancel);
         }
 
         private void btnCancel_MouseLeave(object sender, MouseEventArgs e)
         {
-            AnimationOpaciteBouton(0.7, btnCancel);
+            Modules.AnimationBtnOpacityProperty(0.7, btnCancel);
         }
     }
 

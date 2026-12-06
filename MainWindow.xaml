@@ -366,7 +366,7 @@
 
                 </GroupBox>
                 <GroupBox x:Name="grpBarreJeux" Background="#4c2522" HorizontalAlignment="Left" Width="50" Panel.ZIndex="2" BorderThickness="0" Grid.Column="0">
-                    <Button VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" Width="50" Height="50" Click="Button_Click">
+                    <Button x:Name="btnPFP" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" Width="50" Height="50" Click="BtnPFP_Click">
                         <Image Source="/Ressource/nurezee_pfp.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Button>
                 </GroupBox>
