@@ -55,19 +55,26 @@ namespace Launcher
             if (indice.Equals(1))
             {
                 bdrInfosPrincipales.Visibility = Visibility.Visible;
+                bdrAPropos.Visibility = Visibility.Hidden;
+                bdrParamAvances.Visibility = Visibility.Hidden;
             }
             else if (indice.Equals(2))
             {
-                
-            }else if (indice.Equals(3))
+                bdrParamAvances.Visibility = Visibility.Visible;
+                bdrAPropos.Visibility = Visibility.Hidden;
+                bdrInfosPrincipales.Visibility = Visibility.Hidden;
+            }
+            else if (indice.Equals(3))
             {
-
+                bdrAPropos.Visibility = Visibility.Visible;
+                bdrInfosPrincipales.Visibility = Visibility.Hidden;
+                bdrParamAvances.Visibility = Visibility.Hidden;
             }
         }
 
         
 
-        private void OuvrirDossier()
+        private void SelectionnerDossier()
         {
             try
             {
@@ -97,7 +104,10 @@ namespace Launcher
                                 PapInkWorldInfos();
                                 Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.Lime);
                                 Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.Lime);
+                                Modules.JouerAudio("Ressource/sergequadrado-announcement-sound-4-21464.mp3");
                                 lblDesinstaller.IsEnabled = true;
+                                lblOuvrirDossier.IsEnabled = true;
+
                             }
 
                         }
@@ -106,6 +116,7 @@ namespace Launcher
                     if (!dossierNom.Contains("Nurezee Studios"))
                     {
                         lblDesinstaller.IsEnabled = false;
+                        lblOuvrirDossier.IsEnabled = false;
                         PapInkWorldInfosNone();
                         Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.Red);
                         Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.Red);
@@ -138,6 +149,7 @@ namespace Launcher
             lblVersion.Content = "Game file version : " + version;
             lblAuteur.Content = "Publishier : " + publisher;
             lblCheminDuJeu.Content = PapInkWorldexe;
+
 
         }
 
@@ -220,9 +232,11 @@ namespace Launcher
                     dialogResultWindow.Owner = this;
                     dialogResultWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
+                    Modules.JouerAudio("Ressource/sergequadrado-announcement-sound-4-21464.mp3");
                     dialogResultWindow.ShowDialog();
 
                     lblDesinstaller.IsEnabled = false;
+                    lblOuvrirDossier.IsEnabled = false;
 
                     PapInkWorldInfosNone();
                     Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.DarkGray);
@@ -231,6 +245,13 @@ namespace Launcher
                 }
             }
         
+        }
+
+        private void OuvrirDossier()
+        {
+            var uri = (dossierChemin);
+
+            API.LiensdeRedirection(uri);
         }
 
 
@@ -251,12 +272,6 @@ namespace Launcher
             Modules.AnimationBdrOpacity(bdrBarreFermer, 0.0);
         }
 
-        private void btnInfoPrincipales_Click(object sender, RoutedEventArgs e)
-        {
-            Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFF");
-            indice = 1;
-            ShowSection();
-        }
 
         private void lblDesinstaller_MouseEnter(object sender, MouseEventArgs e)
         {
@@ -278,21 +293,49 @@ namespace Launcher
             Modules.ChangementImageDossier("pack://application:,,,/Ressource/folder-open-solid_white.png", Colors.White);
         }
 
-        private void lblVersionDuJeu_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            
-        }
+        
 
         private void lblDesinstaller_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             Desinstaller();
         }
 
+        private void lblOuvrirDossier_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            OuvrirDossier();
+        }
+        private void btnInfoPrincipales_Click(object sender, RoutedEventArgs e)
+        {
+            Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFF");
+            Modules.AnimationBtnFRGProperty(btnInfoAvances, "#FFC3C3C3");
+            Modules.AnimationBtnFRGProperty(btnInfoAPropos, "#FFC3C3C3");
+            indice = 1;
+            ShowSection();
+        }
+
+        private void btnInfoAvances_Click(object sender, RoutedEventArgs e)
+        {
+            Modules.AnimationBtnFRGProperty(btnInfoAvances, "#FFF");
+            Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFC3C3C3");
+            Modules.AnimationBtnFRGProperty(btnInfoAPropos, "#FFC3C3C3");
+            indice = 2;
+            ShowSection();
+        }
+
+        private void btnInfoAPropos_Click(object sender, RoutedEventArgs e)
+        {
+            Modules.AnimationBtnFRGProperty(btnInfoAPropos, "#FFF");
+            Modules.AnimationBtnFRGProperty(btnInfoAvances, "#FFC3C3C3");
+            Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFC3C3C3");
+            indice = 3;
+            ShowSection();
+        }
+
         private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.DarkGray);
             Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.DarkGray);
-            OuvrirDossier();
+            SelectionnerDossier();
         }
     }
 }

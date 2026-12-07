@@ -35,6 +35,7 @@
     <None Remove="Ressource\folder-open-solid_white.png" />
     <None Remove="Ressource\folder-open-solid_yellow.png" />
     <None Remove="Ressource\fondvideo.mp4" />
+    <None Remove="Ressource\freesound_cardinal.mp3" />
     <None Remove="Ressource\house.png" />
     <None Remove="Ressource\image_launcher_icon.png" />
     <None Remove="Ressource\launcher_icon.ico" />
@@ -49,6 +50,7 @@
     <None Remove="Ressource\nurezee_pfp.png" />
     <None Remove="Ressource\pixiv.png" />
     <None Remove="Ressource\pixivv.png" />
+    <None Remove="Ressource\sergequadrado-announcement-sound-4-21464.mp3" />
     <None Remove="Ressource\studio_godot_.png" />
     <None Remove="Ressource\studio_godot_pin.png" />
     <None Remove="Ressource\studio_gold.png" />
@@ -58,6 +60,7 @@
     <None Remove="Ressource\toyou.mp4" />
     <None Remove="Ressource\trash-can-solid_red.png" />
     <None Remove="Ressource\trash-can-solid_white.png" />
+    <None Remove="Ressource\universfield-game-bonus-03-487857.mp3" />
     <None Remove="Ressource\wallpaper.jpg" />
     <None Remove="Ressource\xmark-solid.png" />
     <None Remove="Ressource\youtube.png" />
@@ -68,16 +71,16 @@
     <Content Include="Ressource\fondvideo.mp4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Ressource\sergequadrado-announcement-sound-4-21464.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Ressource\universfield-game-bonus-03-487857.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Ressource\bars-staggered-solid.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Ressource\bars-staggered-solid_white.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Ressource\blue_logo.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\circle-arrow-left-solid.png">
@@ -98,12 +101,6 @@
     <Resource Include="Ressource\launcher_icon.ico">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Ressource\logo.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Ressource\logo_launcher.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Ressource\message-regular.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
@@ -114,12 +111,6 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\minus-solid.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Ressource\studio_godot_.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Ressource\studio_godot_pin.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\studio_gold.png">
@@ -150,9 +141,6 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\studio_green.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Ressource\studio_pink.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\trash-can-solid_red.png">

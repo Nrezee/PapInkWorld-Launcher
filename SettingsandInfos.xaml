@@ -242,7 +242,7 @@
                 </Button>
 
 
-                <Border x:Name="bdrSection" Grid.Column="0" Height="450" CornerRadius="10, 0, 0, 10">
+                <Border x:Name="bdrSection" BorderThickness="1.2, 1.2, 0, 1.2" BorderBrush="White" Grid.Column="0" Height="450" CornerRadius="10, 0, 0, 10">
                     <Border.Background>
                         <SolidColorBrush Color="#231b1f" />
                     </Border.Background>
@@ -258,7 +258,7 @@
                         </Label>
 
 
-                        <Button x:Name="btnInfoPrincipales" Grid.Row="1" Margin="20, 0" Content="Main informations" FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left"  HorizontalContentAlignment="Left" FontWeight="SemiBold" FontFamily="/Launcher;component/Fonts/#Quicksand" Click="btnInfoPrincipales_Click">
+                        <Button x:Name="btnInfoPrincipales" Style="{DynamicResource ButtonStyle1}" Grid.Row="1" Margin="20, 0" Content="Main informations" FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left"  HorizontalContentAlignment="Left" FontWeight="SemiBold" FontFamily="/Launcher;component/Fonts/#Quicksand" Click="btnInfoPrincipales_Click">
                             <Button.BorderBrush>
                                 <SolidColorBrush Opacity="0"/>
                             </Button.BorderBrush>
@@ -271,7 +271,7 @@
 
                         </Button>
 
-                        <Button x:Name="btnInfoAvances" Grid.Row="2" Margin="20, 0" Content="Advanced settings" FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left" HorizontalContentAlignment="Left" FontWeight="SemiBold" Foreground="#FFC3C3C3" FontFamily="/Launcher;component/Fonts/#Quicksand">
+                        <Button x:Name="btnInfoAvances" Style="{DynamicResource ButtonStyle1}" Grid.Row="2" Margin="20, 0" Content="Advanced settings" FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left" HorizontalContentAlignment="Left" FontWeight="SemiBold" Foreground="#FFC3C3C3" FontFamily="/Launcher;component/Fonts/#Quicksand" Click="btnInfoAvances_Click">
                             <Button.BorderBrush>
                                 <SolidColorBrush Opacity="0"/>
                             </Button.BorderBrush>
@@ -281,7 +281,7 @@
 
                         </Button>
 
-                        <Button x:Name="btnInfoAPropos" Grid.Row="3" Margin="20, 0" Content="About us " FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left" HorizontalContentAlignment="Left" FontWeight="SemiBold" Foreground="#FFC3C3C3" FontFamily="/Launcher;component/Fonts/#Quicksand">
+                        <Button x:Name="btnInfoAPropos"  Style="{DynamicResource ButtonStyle1}" Grid.Row="3" Margin="20, 0" Content="About us " FontSize="15" Width="200" Height="60"  HorizontalAlignment="Left" HorizontalContentAlignment="Left" FontWeight="SemiBold" Foreground="#FFC3C3C3" FontFamily="/Launcher;component/Fonts/#Quicksand" Click="btnInfoAPropos_Click">
                             <Button.BorderBrush>
                                 <SolidColorBrush Color="Transparent" Opacity="0"/>
                             </Button.BorderBrush>
@@ -294,7 +294,7 @@
 
 
 
-                <Border x:Name="bdrInfosPrincipales" Grid.Column="1" Height="450" Visibility="Visible" CornerRadius="0, 10, 10, 0" >
+                <Border x:Name="bdrInfosPrincipales" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Grid.Column="1" Height="450" Visibility="Visible" CornerRadius="0, 10, 10, 0" >
                     <Border.Background>
                         <SolidColorBrush Color="#614853" />
                     </Border.Background>
@@ -339,7 +339,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-                                    <Label x:Name="lblVersionDuJeu" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game release : " Grid.Row="0" MouseDoubleClick="lblVersionDuJeu_MouseDoubleClick"></Label>
+                                    <Label x:Name="lblVersionDuJeu" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game release : " Grid.Row="0"/>
 
                                     <Label x:Name="lblTaille" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Size : " Grid.Row="1"></Label>
 
@@ -358,7 +358,7 @@
 
                             <Image x:Name="imgDossier" RenderOptions.BitmapScalingMode="HighQuality" Source="/Ressource/folder-open-solid_white.png" Width="30" Height="30" Grid.Column="2" Margin="0,0,0,0" HorizontalAlignment="Right" Grid.Row="4"/>
 
-                            <Label x:Name="lblOuvrirDossier" Margin="0,30"  Foreground="White" FontSize="12" Content="Open folder" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="4" Grid.Column="3" MouseEnter="lblOuvrirDossier_MouseEnter" MouseLeave="lblOuvrirDossier_MouseLeave"></Label>
+                            <Label x:Name="lblOuvrirDossier" Margin="0,30" IsEnabled="False" Foreground="White" FontSize="12" Content="Open folder" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="4" Grid.Column="3" MouseEnter="lblOuvrirDossier_MouseEnter" MouseLeave="lblOuvrirDossier_MouseLeave" MouseDoubleClick="lblOuvrirDossier_MouseDoubleClick"></Label>
 
                             <Border x:Name="bdrCheminDossier" Margin="10,-10" Grid.ColumnSpan="4" Grid.Row="5" Grid.RowSpan="2" BorderBrush="DarkGray" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
@@ -387,8 +387,8 @@
                         </Grid>
                     </Grid>
                 </Border>
-                
-                <Border Grid.Column="1" Height="450" Visibility="Hidden" >
+
+                <Border x:Name="bdrParamAvances" Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Hidden" >
                     <Border.Background>
                         <SolidColorBrush Color="#FF484848" />
                     </Border.Background>
@@ -459,7 +459,7 @@
                         </Grid>
                     </Grid>
                 </Border>
-                <Border Grid.Column="1" Height="450" Visibility="Hidden" >
+                <Border x:Name="bdrAPropos" Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Hidden" >
                     <Border.Background>
                         <SolidColorBrush Color="#FF484848" />
                     </Border.Background>

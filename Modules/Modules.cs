@@ -13,6 +13,8 @@ namespace Launcher
 {
     public class Modules
     {
+
+        private static MediaPlayer audio = new MediaPlayer();
         //Bordure
         public static void AnimationBdrOpacity(Border bordure, double fin)
         {
@@ -195,6 +197,23 @@ namespace Launcher
 
             AnimationLblFRGProperty(SettingsandInfos.Instance.lblOuvrirDossier, couleur, true);
 
+        }
+
+        //Audio
+
+            
+        public static void JouerAudio(string chemin)
+        {
+            Uri uri = new Uri(chemin, UriKind.RelativeOrAbsolute);
+            audio.MediaOpened += (sender, e) =>
+            {
+
+                audio.Volume = 1;
+                audio.Play();
+            };
+            audio.Open(uri);
+
+            
         }
     }
 }

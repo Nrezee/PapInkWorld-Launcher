@@ -475,6 +475,7 @@ namespace Launcher
             
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
+            Modules.JouerAudio("Ressource/universfield-game-bonus-03-487857.mp3");
             window.ShowDialog();
         }
 
