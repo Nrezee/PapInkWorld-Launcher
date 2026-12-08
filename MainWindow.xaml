@@ -220,7 +220,7 @@
                      
                                 Height="70" 
                                 Width="250" 
-                                Content="Démarrer"
+                                Content="Start"
                     
                                 Foreground="#212429" FontSize="26" 
                                 FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="Bold" MouseEnter="btnDemarrer_MouseEnter" MouseLeave="btnDemarrer_MouseLeave" Click="btnDemarrer_Click">
@@ -322,7 +322,7 @@
 
                         <Label 
                             x:Name="lblAnnonces"
-                            Content="Annonces   " 
+                            Content="News   " 
                             Grid.Row="0"
                             Grid.Column="0"
                             Height="30"
@@ -332,7 +332,7 @@
 
                         <Label 
                             x:Name="lblActualites"
-                            Content="Actualité" 
+                            Content="Updates" 
                             Grid.Row="0"
                             Grid.Column="0"
                             Margin="120 0"

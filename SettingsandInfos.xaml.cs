@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Runtime.CompilerServices;
 using System.Security.Policy;
 using System.Text;
 using System.Text.Json;
@@ -44,9 +45,9 @@ namespace Launcher
             cbxLangue.SelectedIndex = 0;
 
             Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFF");
+
             bdrInfosPrincipales.Visibility = Visibility.Visible;
 
-            
         }
 
 
@@ -247,6 +248,56 @@ namespace Launcher
         
         }
 
+        private void key(bool AutomaticisActivated)
+        {
+            if (PapInkWorldexe != null && AutomaticisActivated)
+            {
+                RegistryKey key = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
+                
+                if (key != null)
+                {
+                    key.SetValue("Nurezee_Studios", PapInkWorldexe);
+                    key.Dispose();
+
+                }
+            }
+            else if (PapInkWorldexe != null && !AutomaticisActivated)
+            {
+                RegistryKey key = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
+                
+                if (key != null)
+                {
+                    try
+                    {      
+                        key.DeleteValue("Nurezee_Studios");
+                        key.Dispose();
+                    }
+                    catch
+                    {
+                        var DialogWindow = new Dialog("Error", Colors.Red, $"> There is not any activation key{Environment.NewLine}for this current user.", false);
+                        DialogWindow.Owner = this;
+                        DialogWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+                        DialogWindow.ShowDialog();
+                    }
+                    
+                }
+            }
+            else if (PapInkWorldexe == null)
+            {
+                if (this.IsLoaded)
+                {
+                    var DialogWindow = new Dialog("Error", Colors.Red, $"> You need to locate the folder first{Environment.NewLine}in the 'Main Informations' section.", false);
+                    DialogWindow.Owner = this;
+                    DialogWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+                    DialogWindow.ShowDialog();
+
+                }
+            }
+
+        }
+
         private void OuvrirDossier()
         {
             var uri = (dossierChemin);
@@ -260,8 +311,6 @@ namespace Launcher
             this.Hide();
         }
 
-       
-
         private void btnFermer_MouseEnter(object sender, MouseEventArgs e)
         {
             Modules.AnimationBdrOpacity(bdrBarreFermer, 1.0);
@@ -271,7 +320,6 @@ namespace Launcher
         {
             Modules.AnimationBdrOpacity(bdrBarreFermer, 0.0);
         }
-
 
         private void lblDesinstaller_MouseEnter(object sender, MouseEventArgs e)
         {
@@ -329,6 +377,18 @@ namespace Launcher
             Modules.AnimationBtnFRGProperty(btnInfoPrincipales, "#FFC3C3C3");
             indice = 3;
             ShowSection();
+        }
+
+        private void cbxDemarrage_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cbxDemarrage.SelectedIndex.Equals(0))
+            {
+                key(true);
+            }
+            else if (cbxDemarrage.SelectedIndex.Equals(1))
+            {
+                key(false);
+            }
         }
 
         private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
