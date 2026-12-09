@@ -444,13 +444,11 @@
                 </Border>
                 <Border x:Name="bdrAPropos" Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Visible" >
                     <Border.Background>
-                        <SolidColorBrush Color="#FF484848" />
+                        <SolidColorBrush Color="#614853" />
                     </Border.Background>
 
                     <Grid>
-                        <Label Panel.ZIndex="2" Content="À propos" FontSize="24" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="White" FontFamily="/Launcher;component/Fonts/#Quicksand">
-
-                        </Label>
+                        <Label Content="About us" FontSize="24" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="White" FontFamily="/Launcher;component/Fonts/#Quicksand"></Label>
 
                         <Grid x:Name="grdAPropos" Margin="0,45">
                             <Grid.ColumnDefinitions>
@@ -468,22 +466,18 @@
 
 
                             <Image HorizontalAlignment="Left" Margin="10,0" Grid.Row="0" Grid.Column="0" Source="/Ressource/logo_launcher.png"> </Image>
-                            <Label Content="NurezeeStudio" Height="34" Margin="70,0" HorizontalAlignment="Left" Foreground="White" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
-                            <Label Content=" | Version : 1.0.00" Height="34" Margin="175,0" HorizontalAlignment="Left" Foreground="#FFC3C3C3" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
+                            <Label Content="Nurezee Studios" Height="34" Margin="70,0" HorizontalAlignment="Left" Foreground="White" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
+                            <Label Content=" | Release : 1.0.00" Height="34" Margin="175,0" HorizontalAlignment="Left" Foreground="#FFC3C3C3" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
 
                             <Border Margin="10,5" Grid.ColumnSpan="2" Grid.Row="1" BorderBrush="DarkGray" Width="450" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
                                     <SolidColorBrush Color="#FF232323" />
                                 </Border.Background>
 
-                                <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Consulter le journal des mises à jour  > ">
-
-                                </Label>
+                                <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="View the update log  > " MouseDoubleClick="Label_MouseDoubleClick"></Label>
                             </Border>
 
-                            <Label Margin="10,20"  Foreground="White" FontSize="12" Content="Informations juridiques" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="3" Grid.Column="0">
-
-                            </Label>
+                            <Label Margin="10,20"  Foreground="White" FontSize="12" Content="Legal informations" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="3" Grid.Column="0"></Label>
 
                             <Border Margin="10,-20" Grid.ColumnSpan="2" Grid.Row="4" BorderBrush="DarkGray" Width="450" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
@@ -497,18 +491,14 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
-                                
-                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Accord utilisateur  > " Grid.Row="0">
 
-                                    </Label>
+                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="User Agreement  > " Grid.Row="0"></Label>
 
-                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Politique de confidentialité  > " Grid.Row="1" ></Label>
+                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Privacy Policy  > " Grid.Row="1" ></Label>
                                 </Grid>
                             </Border>
 
-                            <Label Margin="10,20" Foreground="#FFC3C3C3" FontSize="12" Content="CopyRight © NurezeeStudio. All rights reserved." FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="5" Grid.Column="0">
-
-                            </Label>
+                            <Label Margin="10,20" Foreground="#FFC3C3C3" FontSize="12" Content="CopyRight © NurezeeStudio. All rights reserved. Since 2026." FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="5" Grid.Column="0"></Label>
 
 
                         </Grid>

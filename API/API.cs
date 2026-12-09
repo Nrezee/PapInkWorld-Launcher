@@ -38,7 +38,7 @@ namespace Launcher
             MainWindow.info2Annonces = racine.GetProperty("Info_2").GetString();
         }
 
-        public static async void RecupererVersionDisponible()
+        public static async Task RecupererVersionDisponible(int choice)
         {
             HttpClient client = new HttpClient();
 
@@ -50,12 +50,21 @@ namespace Launcher
             JsonElement racine = document.RootElement;
 
             double? version = racine.GetProperty("version").GetDouble();
+            double? LauncherLog = racine.GetProperty("log").GetDouble();
 
-            if (version != null)
+            if (version != null && choice == 1)
             {
                 SettingsandInfos.Instance.lblVersionDuJeu.Content = $"Game release : {version}";
             }
+
+
+            if (LauncherLog != null && choice == 2)
+            {
+                SettingsandInfos.LauncherLog = LauncherLog;
+            }
         }
+
+        
 
 
         //Liens de redirection

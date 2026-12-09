@@ -29,6 +29,9 @@ namespace Launcher
     {
 
         public static int indice;
+        public static double? LauncherLog;
+
+        List<string> ListeDesLOG = new List<string>();
 
         string PapInkWorldexe;
 
@@ -133,7 +136,7 @@ namespace Launcher
 
         private void PapInkWorldInfos()
         {
-            API.RecupererVersionDisponible();
+            API.RecupererVersionDisponible(1);
 
             FileInfo fichier = new FileInfo(PapInkWorldexe);
 
@@ -389,6 +392,21 @@ namespace Launcher
             {
                 key(false);
             }
+        }
+
+        private async void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            await API.RecupererVersionDisponible(2);
+
+            string FinalLog =  $"> Release {LauncherLog:0.00} : First release available for the Launcher.{ Environment.NewLine}This contains all the features developed before 12/25/2026";
+            ListeDesLOG.Append(FinalLog);
+
+            var DialogWindow = new ScrollViewerDialog("Update log", Colors.LightPink, FinalLog, false);
+            DialogWindow.Owner = this;
+            DialogWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+            Modules.JouerAudio("Ressource/sergequadrado-announcement-sound-4-21464.mp3");
+            DialogWindow.ShowDialog();
         }
 
         private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

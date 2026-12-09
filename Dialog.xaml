@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Launcher"
         mc:Ignorable="d"
-        Title="Dialog"  Height="225" Width="400" Background="Transparent" AllowsTransparency="True" MaxHeight="225" MaxWidth="400" MinHeight="225" MinWidth="400" ResizeMode="NoResize" WindowStyle="None">
+        Title="Dialog" Height="225" Width="400" Background="Transparent" AllowsTransparency="True" MaxHeight="225" MaxWidth="400" MinHeight="225" MinWidth="400" ResizeMode="NoResize" WindowStyle="None">
     <Grid x:Name="MainGrid">
         <Viewbox Stretch="Uniform">
             <Border x:Name="MainBdr" BorderThickness="1.2" BorderBrush="DarkGray" Width="200" Height="112" CornerRadius="10">
