@@ -38,17 +38,21 @@ namespace Launcher
 
         bool continuer;
 
+        public static MainWindow Instance;
         public MainWindow()
         {
             InitializeComponent();
+
+            Instance = this;
       
-            Uri iconUri = new Uri("pack://application:,,,/Ressource/launcher_icon.ico", UriKind.RelativeOrAbsolute);
+            Uri iconUri = new Uri("pack://application:,,,/Ressource/papinkworld_new_ic.ico", UriKind.RelativeOrAbsolute);
             this.Icon = BitmapFrame.Create(iconUri);
 
             fondVideo.Play();
 
             API.RecupActualites();
             API.RecupAnnonces();
+            RecupVersion();
 
             lblAnnonces_MouseDoubleClick(null, null);
 
@@ -338,7 +342,11 @@ namespace Launcher
             }
         }
 
-        
+        private async void RecupVersion()
+        {
+            await API.RecupererVersionDisponible(3);
+        }
+
         private void btnReduire_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureFermer(true, 40, 40, Colors.White, grdBarreFermer, 0, 0);
@@ -366,33 +374,39 @@ namespace Launcher
         private void btnYoutube_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(true, 63, 58, Colors.Red, grdLiens, 0, 0);
+            this.Cursor = Cursors.Hand;
             
         }
 
         private void btnYoutube_MouseLeave(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(false, 63, 58, Colors.Red, grdLiens, 0, 0);
-            
+            this.Cursor = Cursors.Arrow;
+
         }
 
         private void btnPixiv_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(true, 63, 58, Colors.DeepSkyBlue, grdLiens, 0, 1);
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnPixiv_MouseLeave(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(false, 63, 58, Colors.DeepSkyBlue, grdLiens, 0, 1);
+            this.Cursor = Cursors.Arrow;
         }
 
         private void btnDiscord_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(true, 63, 58, Colors.Blue, grdLiens, 0, 2);
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnDiscord_MouseLeave(object sender, MouseEventArgs e)
         {
             EffetBordureLiens(false, 63, 58, Colors.Blue, grdLiens, 0, 2);
+            this.Cursor = Cursors.Arrow;
         }
 
         private void fondVideo_MediaEnded(object sender, RoutedEventArgs e)
@@ -404,23 +418,27 @@ namespace Launcher
         private void btnAfficherPlus_MouseEnter(object sender, MouseEventArgs e)
         {
             EffetBordureAfficherPlus(true, 66, 66, "#FFDC8A7C", grdDemarrer, 1, 0);
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnAfficherPlus_MouseLeave(object sender, MouseEventArgs e)
         {
             EffetBordureAfficherPlus(false, 66, 66, "#FFDC8A7C", grdDemarrer, 1, 0);
+            this.Cursor = Cursors.Arrow;
         }
 
         private void btnDemarrer_MouseEnter(object sender, MouseEventArgs e)
         {
             Modules.AnimationBdrBGProperty(bdrDemarrer, "#212429");
             Modules.AnimationBtnFRGProperty(btnDemarrer, "#FFDC8A7C");
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnDemarrer_MouseLeave(object sender, MouseEventArgs e)
         {
             Modules.AnimationBdrBGProperty(bdrDemarrer, "#FFDC8A7C");
             Modules.AnimationBtnFRGProperty(btnDemarrer, "#212429");
+            this.Cursor = Cursors.Arrow;
         }
 
         private void lblAnnonces_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -452,20 +470,24 @@ namespace Launcher
         private void btnLFleche_MouseEnter(object sender, MouseEventArgs e)
         {
             AnimationFlecheOn(btnLFleche);
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnLFleche_MouseLeave(object sender, MouseEventArgs e)
         {
             AnimationFlecheOff(btnLFleche);
+            this.Cursor = Cursors.Arrow;
         }
         private void btnRFleche_MouseEnter(object sender, MouseEventArgs e)
         {
             AnimationFlecheOn(btnRFleche);
+            this.Cursor = Cursors.Hand;
         }
 
         private void btnRFleche_MouseLeave(object sender, MouseEventArgs e)
         {
             AnimationFlecheOff(btnRFleche);
+            this.Cursor = Cursors.Arrow;
         }
 
         private void btnAfficherPlus_Click(object sender, RoutedEventArgs e)
@@ -510,19 +532,23 @@ namespace Launcher
 
         private void btnDemarrer_Click(object sender, RoutedEventArgs e)
         {
-            var url = ("https://nurezee.github.io/PapInkWorld/html/info.html");
+            var url = ("https://papinkworld.nurezee.com/html/info.html");
 
             API.LiensdeRedirection(url);
         }
         private void imgActuelle_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var url = ("https://nurezee.github.io/PapInkWorld/");
+            var url = ("https://papinkworld.nurezee.com/");
 
             API.LiensdeRedirection(url);
         }
         private void imgActuelle_MouseEnter(object sender, MouseEventArgs e)
         {
-            imgActuelle.Cursor = Cursors.Hand;
+            this.Cursor = Cursors.Hand;
+        }
+        private void imgActuelle_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
         }
 
 

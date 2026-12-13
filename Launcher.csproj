@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>Ressource\launcher_icon.ico</ApplicationIcon>
+    <ApplicationIcon>Ressource\papinkworld_new_ic.ico</ApplicationIcon>
     <Title>PapInkWorld</Title>
     <Product>PapInkWorld</Product>
     <AssemblyName>PapInkWorld</AssemblyName>
@@ -48,6 +48,8 @@
     <None Remove="Ressource\miniature.png" />
     <None Remove="Ressource\minus-solid.png" />
     <None Remove="Ressource\nurezee_pfp.png" />
+    <None Remove="Ressource\papinkworld_new_ic.ico" />
+    <None Remove="Ressource\papinkworld_new_img.png" />
     <None Remove="Ressource\pixiv.png" />
     <None Remove="Ressource\pixivv.png" />
     <None Remove="Ressource\sergequadrado-announcement-sound-4-21464.mp3" />
@@ -111,6 +113,12 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\minus-solid.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\papinkworld_new_ic.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Ressource\papinkworld_new_img.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Ressource\studio_gold.png">

@@ -42,7 +42,7 @@ namespace Launcher
         {
             HttpClient client = new HttpClient();
 
-            string url = "https://nurezee.github.io/PapInkWorld/json/main_infos.json";
+            string url = "https://papinkworld.nurezee.com/json/main_infos.json";
 
             string reponse = await client.GetStringAsync(url);
 
@@ -54,13 +54,18 @@ namespace Launcher
 
             if (version != null && choice == 1)
             {
-                SettingsandInfos.Instance.lblVersionDuJeu.Content = $"Game release : {version}";
+                SettingsandInfos.Instance.lblVersionDuJeu.Content = $"PapInkWorld Available Version : {version}";
             }
 
 
             if (LauncherLog != null && choice == 2)
             {
                 SettingsandInfos.LauncherLog = LauncherLog;
+            }
+
+            if (version != null && choice == 3)
+            {
+                MainWindow.Instance.lblVersion.Content = $"PapInkWorld Available Version : {version}";
             }
         }
 

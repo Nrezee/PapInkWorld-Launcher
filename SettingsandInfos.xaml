@@ -294,7 +294,7 @@
 
 
 
-                <Border x:Name="bdrInfosPrincipales" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Grid.Column="1" Height="450" Visibility="Hidden" CornerRadius="0, 10, 10, 0" >
+                <Border x:Name="bdrInfosPrincipales" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Grid.Column="1" Height="450" Visibility="Visible" CornerRadius="0, 10, 10, 0" >
                     <Border.Background>
                         <SolidColorBrush Color="#614853" />
                     </Border.Background>
@@ -316,7 +316,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <Image Margin="10,0" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" Source="/Ressource/image_launcher_icon.png" Grid.Column="0" Grid.Row="0" Width="60" Height="60" Stretch="UniformToFill"/>
+                            <Image Margin="10,0" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" Source="/Ressource/papinkworld_new_img.png" Grid.Column="0" Grid.Row="0" Width="60" Height="60" Stretch="UniformToFill"/>
 
 
                             <Label x:Name="lblNomDuJeu" Margin="70,30" HorizontalAlignment="Right" Foreground="White" FontSize="14" Content="PapInkWorld" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
@@ -348,7 +348,7 @@
                                     <Label x:Name="lblVersion"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Game file version : " Grid.Row="3"></Label>
 
                                     <Label x:Name="lblAuteur"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Publisher : " Grid.Row="4"></Label>
-                                    
+
                                     <Label x:Name="lblTempsTotal"  Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Playtime : " Grid.Row="5"></Label>
                                 </Grid>
 
@@ -377,7 +377,7 @@
 
                                     <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Width="170" HorizontalAlignment="Left" Content="Locate game folder : " Grid.Row="1"></Label>
 
-                                    <Border x:Name="bdrLocaliserJeu" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" BorderBrush="White" BorderThickness="2" CornerRadius="10" Width="140" MouseLeftButtonDown="bdrLocaliserJeu_MouseLeftButtonDown">
+                                    <Border x:Name="bdrLocaliserJeu" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" BorderBrush="White" BorderThickness="2" CornerRadius="10" Width="140" MouseLeftButtonDown="bdrLocaliserJeu_MouseLeftButtonDown" MouseEnter="bdrLocaliserJeu_MouseEnter" MouseLeave="bdrLocaliserJeu_MouseLeave">
                                         <TextBlock Text="Locate again" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" ></TextBlock>
                                     </Border>
                                     <Label Margin="10,0" FontSize="10" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Please, select the folder where the executable is ''... .exe'' " Grid.Row="2"></Label>
@@ -387,8 +387,7 @@
                         </Grid>
                     </Grid>
                 </Border>
-
-                <Border x:Name="bdrParamAvances" Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Hidden" >
+                <Border x:Name="bdrParamAvances" CornerRadius="0, 10, 10, 0"  Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Hidden" >
                     <Border.Background>
                         <SolidColorBrush Color="#614853" />
                     </Border.Background>
@@ -442,7 +441,7 @@
                         </Grid>
                     </Grid>
                 </Border>
-                <Border x:Name="bdrAPropos" Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Visible" >
+                <Border x:Name="bdrAPropos" CornerRadius="0, 10, 10, 0"  Grid.Column="1" BorderThickness="0, 1.2, 1.2, 1.2" BorderBrush="White" Height="450" Visibility="Hidden" >
                     <Border.Background>
                         <SolidColorBrush Color="#614853" />
                     </Border.Background>
@@ -467,14 +466,14 @@
 
                             <Image HorizontalAlignment="Left" Margin="10,0" Grid.Row="0" Grid.Column="0" Source="/Ressource/logo_launcher.png"> </Image>
                             <Label Content="Nurezee Studios" Height="34" Margin="70,0" HorizontalAlignment="Left" Foreground="White" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
-                            <Label Content=" | Release : 1.0.00" Height="34" Margin="175,0" HorizontalAlignment="Left" Foreground="#FFC3C3C3" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
+                            <Label Content=" | Release : 1.00" Height="34" Margin="175,0" HorizontalAlignment="Left" Foreground="#FFC3C3C3" FontSize="14" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="0" Grid.Column="0"></Label>
 
                             <Border Margin="10,5" Grid.ColumnSpan="2" Grid.Row="1" BorderBrush="DarkGray" Width="450" BorderThickness="2" CornerRadius="15">
                                 <Border.Background>
                                     <SolidColorBrush Color="#FF232323" />
                                 </Border.Background>
 
-                                <Label Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="View the update log  > " MouseDoubleClick="Label_MouseDoubleClick"></Label>
+                                <Label x:Name="lblViewLog" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="View the update log  > Double click (x2)" MouseDoubleClick="lblViewLog_MouseDoubleClick" MouseEnter="lblViewLog_MouseEnter" MouseLeave="lblViewLog_MouseLeave"></Label>
                             </Border>
 
                             <Label Margin="10,20"  Foreground="White" FontSize="12" Content="Legal informations" FontFamily="/Launcher;component/Fonts/#Quicksand" Grid.Row="3" Grid.Column="0"></Label>
@@ -492,9 +491,9 @@
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
 
-                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="User Agreement  > " Grid.Row="0"></Label>
+                                    <Label x:Name="lblUserAg" Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="User Agreement  > Double click (x2)" Grid.Row="0" MouseEnter="lblUserAg_MouseEnter" MouseLeave="lblUserAg_MouseLeave" MouseDoubleClick="lblUserAg_MouseDoubleClick"/>
 
-                                    <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Privacy Policy  > " Grid.Row="1" ></Label>
+                                    <Label x:Name="lblPolicyPriacy" Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Privacy Policy  > Double click (x2)" Grid.Row="1" MouseDoubleClick="lblPolicyPriacy_MouseDoubleClick" MouseEnter="lblPolicyPriacy_MouseEnter" MouseLeave="lblPolicyPriacy_MouseLeave"></Label>
                                 </Grid>
                             </Border>
 

@@ -51,6 +51,8 @@ namespace Launcher
 
             bdrInfosPrincipales.Visibility = Visibility.Visible;
 
+            
+
         }
 
 
@@ -394,26 +396,79 @@ namespace Launcher
             }
         }
 
-        private async void Label_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private async void lblViewLog_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             await API.RecupererVersionDisponible(2);
 
-            string FinalLog =  $"> Release {LauncherLog:0.00} : First release available for the Launcher.{ Environment.NewLine}This contains all the features developed before 12/25/2026";
-            ListeDesLOG.Append(FinalLog);
+            string FinalLog =  $"Release {LauncherLog:0.00} : First release available for the Launcher.{ Environment.NewLine}This contains all the features developed before 12/25/2026";
+            
+            if (!ListeDesLOG.Contains(FinalLog))
+            {
+                ListeDesLOG.Add(FinalLog);
+            }
 
-            var DialogWindow = new ScrollViewerDialog("Update log", Colors.LightPink, FinalLog, false);
+            var DialogWindow = new ScrollViewerDialog("Update log", Colors.LightPink, null, ListeDesLOG, false);
             DialogWindow.Owner = this;
             DialogWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
             Modules.JouerAudio("Ressource/sergequadrado-announcement-sound-4-21464.mp3");
             DialogWindow.ShowDialog();
         }
+        private void lblViewLog_MouseEnter(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Hand;
+        }
+
+        private void lblViewLog_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
+        }
+
+        private void lblPolicyPriacy_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            API.LiensdeRedirection("https://papinkworld.nurezee.com/html/termsofuse-privacypolicylauncher/");
+        }
+
+        private void lblPolicyPriacy_MouseEnter(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Hand;
+        }
+
+        private void lblPolicyPriacy_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
+        }
+
+        private void lblUserAg_MouseEnter(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Hand;
+        }
+
+        private void lblUserAg_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
+        }
+
+        private void lblUserAg_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            API.LiensdeRedirection("https://papinkworld.nurezee.com/html/useragreementlauncher/");
+        }
+
 
         private void bdrLocaliserJeu_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.DarkGray);
             Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.DarkGray);
             SelectionnerDossier();
+        }
+        private void bdrLocaliserJeu_MouseEnter(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Hand;
+        }
+
+        private void bdrLocaliserJeu_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
         }
     }
 }

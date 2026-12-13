@@ -260,7 +260,7 @@
                 
                 <Border x:Name="brdPhotos" ClipToBounds="True" BorderThickness="4" Width="400" Height="244" Margin="100,0,0,15" HorizontalAlignment="Left" BorderBrush="#FFB5B4B4" CornerRadius="4"  Panel.ZIndex="2" Grid.Column="0">
                     <Grid ClipToBounds="True">
-                        <Image Source="/Ressource/miniature.png" x:Name="imgActuelle" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1" MouseEnter="imgActuelle_MouseEnter" MouseLeftButtonDown="imgActuelle_MouseLeftButtonDown"/>
+                        <Image Source="/Ressource/miniature.png" x:Name="imgActuelle" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1" MouseEnter="imgActuelle_MouseEnter" MouseLeftButtonDown="imgActuelle_MouseLeftButtonDown" MouseLeave="imgActuelle_MouseLeave"/>
                         <Image x:Name="imgSuivante" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1"/>
                         <Image x:Name="imgPrecedente" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1"/>
                     </Grid>
@@ -410,7 +410,7 @@
 
                         <Label
                             x:Name="lblVersion"
-                            Content="Version 1.0"
+                            Content="Available version - "
                             Grid.Row="2"
                             Grid.Column="0"
                             FontSize="24"

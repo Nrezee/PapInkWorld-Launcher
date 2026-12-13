@@ -17,12 +17,27 @@ namespace Launcher
     /// </summary>
     public partial class ScrollViewerDialog : Window
     {
-        public ScrollViewerDialog(string process, Color couleur, string message, bool CancelisEnabled)
+        public ScrollViewerDialog(string process, Color couleur, string? message, List<string>? liste, bool CancelisEnabled)
         {
             InitializeComponent();
 
             lblTypeMS.Content = process;
-            lblMessMS.Content = message;
+
+            if (message != null && liste == null)
+            { 
+                lblMessMS.Content = message;
+            }   
+            else if (message == null && liste != null)
+            {
+                lblMessMS.Content = "";
+                for (int x = 0; x < liste.Count; x++)
+                {
+                    string log = liste[x];
+                    lblMessMS.Content += $"{Environment.NewLine} > {log}";
+                }
+                
+            }
+
 
             if (CancelisEnabled)
             {
