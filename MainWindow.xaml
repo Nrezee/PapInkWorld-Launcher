@@ -220,7 +220,7 @@
                      
                                 Height="70" 
                                 Width="250" 
-                                Content="Démarrer"
+                                Content="Start"
                     
                                 Foreground="#212429" FontSize="26" 
                                 FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="Bold" MouseEnter="btnDemarrer_MouseEnter" MouseLeave="btnDemarrer_MouseLeave" Click="btnDemarrer_Click">
@@ -260,7 +260,7 @@
                 
                 <Border x:Name="brdPhotos" ClipToBounds="True" BorderThickness="4" Width="400" Height="244" Margin="100,0,0,15" HorizontalAlignment="Left" BorderBrush="#FFB5B4B4" CornerRadius="4"  Panel.ZIndex="2" Grid.Column="0">
                     <Grid ClipToBounds="True">
-                        <Image Source="/Ressource/miniature.png" x:Name="imgActuelle" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1" MouseEnter="imgActuelle_MouseEnter" MouseLeftButtonDown="imgActuelle_MouseLeftButtonDown"/>
+                        <Image Source="/Ressource/miniature.png" x:Name="imgActuelle" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1" MouseEnter="imgActuelle_MouseEnter" MouseLeftButtonDown="imgActuelle_MouseLeftButtonDown" MouseLeave="imgActuelle_MouseLeave"/>
                         <Image x:Name="imgSuivante" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1"/>
                         <Image x:Name="imgPrecedente" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill" Panel.ZIndex="1"/>
                     </Grid>
@@ -322,7 +322,7 @@
 
                         <Label 
                             x:Name="lblAnnonces"
-                            Content="Annonces   " 
+                            Content="News   " 
                             Grid.Row="0"
                             Grid.Column="0"
                             Height="30"
@@ -332,7 +332,7 @@
 
                         <Label 
                             x:Name="lblActualites"
-                            Content="Actualité" 
+                            Content="Updates" 
                             Grid.Row="0"
                             Grid.Column="0"
                             Margin="120 0"
@@ -366,7 +366,7 @@
 
                 </GroupBox>
                 <GroupBox x:Name="grpBarreJeux" Background="#4c2522" HorizontalAlignment="Left" Width="50" Panel.ZIndex="2" BorderThickness="0" Grid.Column="0">
-                    <Button VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" Width="50" Height="50" Click="Button_Click">
+                    <Button x:Name="btnPFP" VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" Width="50" Height="50" Click="BtnPFP_Click">
                         <Image Source="/Ressource/nurezee_pfp.png" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Button>
                 </GroupBox>
@@ -410,7 +410,7 @@
 
                         <Label
                             x:Name="lblVersion"
-                            Content="Version 1.0"
+                            Content="Available version - "
                             Grid.Row="2"
                             Grid.Column="0"
                             FontSize="24"
