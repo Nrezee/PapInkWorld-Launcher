@@ -39,6 +39,8 @@ namespace Launcher
 
         string[] Fichiers;
 
+        public static int SQLReturnValueInt;
+
         public static SettingsandInfos Instance;
         public SettingsandInfos()
         {
@@ -51,7 +53,16 @@ namespace Launcher
 
             bdrInfosPrincipales.Visibility = Visibility.Visible;
 
-            
+            DataBaseManager.SQLQueriesSelect("OpenStart", "Settings", 1);
+
+            if (SQLReturnValueInt == 0)
+            {
+                cbxDemarrage.SelectedIndex = 1;
+            }
+            else
+            {
+                cbxDemarrage.SelectedIndex = 0;
+            }
 
         }
 
@@ -389,10 +400,12 @@ namespace Launcher
             if (cbxDemarrage.SelectedIndex.Equals(0))
             {
                 key(true);
+                DataBaseManager.SQLQueriesUpdate("OpenStart", 1, null, "Settings", 1);
             }
             else if (cbxDemarrage.SelectedIndex.Equals(1))
             {
                 key(false);
+                DataBaseManager.SQLQueriesUpdate("OpenStart", 0, null, "Settings", 1);
             }
         }
 
