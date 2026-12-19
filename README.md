@@ -23,6 +23,8 @@ https://github.com/user-attachments/assets/c7e858e8-810c-4441-9ad3-a88795c763b9
 
 `- XAML (WPF, responsive design, buttons, borders, grids)`
 
+`- DBMS (SQLite to save user custom settings)`
+
 `- API REST (GET only)`
 
 `- JSON files (collect informations from the internet)`
@@ -37,8 +39,6 @@ https://github.com/user-attachments/assets/6fd47edd-ca58-4c9b-a33d-97f9c011e852
 
 
 ## What's left to implement ?
-
-`- SQL queries and DBMS (SQLite or PostgreSQL) to save user custom settings`
 
 `- Comments, tests, documentation and deployment`
 
