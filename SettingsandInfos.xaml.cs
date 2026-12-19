@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -40,6 +41,7 @@ namespace Launcher
         string[] Fichiers;
 
         public static int SQLReturnValueInt;
+        public static string SQLReturnValueString;
 
         public static SettingsandInfos Instance;
         public SettingsandInfos()
@@ -53,7 +55,8 @@ namespace Launcher
 
             bdrInfosPrincipales.Visibility = Visibility.Visible;
 
-            DataBaseManager.SQLQueriesSelect("OpenStart", "Settings", 1);
+            DataBaseManager.SQLQueriesSelect("OpenStart", "Settings", 1, true);
+            DataBaseManager.SQLQueriesSelect("Location", "GameFilesLocation", 1, false);
 
             if (SQLReturnValueInt == 0)
             {
@@ -63,6 +66,35 @@ namespace Launcher
             {
                 cbxDemarrage.SelectedIndex = 0;
             }
+
+            if (SQLReturnValueString != null && SQLReturnValueString.Contains("PapInkWorld.exe"))
+            {
+                PapInkWorldexe = SQLReturnValueString;
+                FileInfo fichier = new FileInfo(PapInkWorldexe);
+
+                dossierChemin = fichier.DirectoryName;
+                
+                if (Fichiers is not null)
+                {
+                    Array.Clear(Fichiers);
+                }
+
+                Fichiers = Directory.GetFiles(dossierChemin);
+
+                PapInkWorldInfos();
+                Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.Lime);
+                Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.Lime);
+                lblDesinstaller.IsEnabled = true;
+                lblOuvrirDossier.IsEnabled = true;
+                cbxDemarrage.IsEnabled = true;
+            }
+            else
+            {
+                PapInkWorldInfosNone();
+            }
+
+
+
 
         }
 
@@ -107,6 +139,10 @@ namespace Launcher
                     dossierChemin = dialog.FolderName;
                     dossierNom = dialog.SafeFolderName;
 
+                    if (Fichiers is not null)
+                    {
+                        Array.Clear(Fichiers);
+                    }
                     Fichiers = Directory.GetFiles(dossierChemin);
 
                     foreach (string fichier in Fichiers)
@@ -124,6 +160,9 @@ namespace Launcher
                                 Modules.JouerAudio("Ressource/sergequadrado-announcement-sound-4-21464.mp3");
                                 lblDesinstaller.IsEnabled = true;
                                 lblOuvrirDossier.IsEnabled = true;
+                                cbxDemarrage.IsEnabled = true;
+
+                                DataBaseManager.SQLQueriesUpdate("Location", null, PapInkWorldexe, "GameFilesLocation", 1);
 
                             }
 
@@ -134,6 +173,7 @@ namespace Launcher
                     {
                         lblDesinstaller.IsEnabled = false;
                         lblOuvrirDossier.IsEnabled = false;
+                        cbxDemarrage.IsEnabled = false;
                         PapInkWorldInfosNone();
                         Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.Red);
                         Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.Red);
@@ -316,9 +356,13 @@ namespace Launcher
 
         private void OuvrirDossier()
         {
-            var uri = (dossierChemin);
+            if (dossierChemin != null)
+            {
+                var uri = (dossierChemin);
 
-            API.LiensdeRedirection(uri);
+                API.LiensdeRedirection(uri);
+
+            }
         }
 
 

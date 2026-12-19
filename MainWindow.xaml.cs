@@ -36,6 +36,8 @@ namespace Launcher
         public static string? info1Annonces;
         public static string? info2Annonces;
 
+        public static string fichierAppDate;
+
         bool continuer;
 
         public static MainWindow Instance;
@@ -60,6 +62,18 @@ namespace Launcher
 
             continuer = true;
             SlideAuto();
+
+            string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string dossierAppData = System.IO.Path.Combine(appData, "Nurezee Studios");
+            Directory.CreateDirectory(dossierAppData);
+            string dossierDBAppData = System.IO.Path.Combine(dossierAppData, "DataBaseManager");
+            Directory.CreateDirectory(dossierDBAppData);
+            fichierAppDate = System.IO.Path.Combine(dossierDBAppData, "papinkworld_launcher.db");
+
+            if (!System.IO.File.Exists(fichierAppDate))
+            {
+                System.IO.File.Copy(@"DataBaseManager\papinkworld_launcher.db", fichierAppDate);
+            }
         }
 
 

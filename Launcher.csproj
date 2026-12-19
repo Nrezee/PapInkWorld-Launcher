@@ -15,9 +15,10 @@
     <Copyright>Copyright © 2026 Nurezee Prestations. Tous droits réservés.</Copyright>
     <Version>0.5.0</Version>
     <Description>Lanceur officiel regroupant et gérant les jeux développés par Nurezee Studios.</Description>
-    <Company>Nurezee Prestations</Company>
-    <FileVersion>0.5.0</FileVersion>
-    <AssemblyVersion>0.5.0</AssemblyVersion>
+    <Company>Nurezee Prestation</Company>
+    <FileVersion>1.0.0</FileVersion>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <PackageIcon>papinkworld_new_img.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -49,7 +50,6 @@
     <None Remove="Ressource\minus-solid.png" />
     <None Remove="Ressource\nurezee_pfp.png" />
     <None Remove="Ressource\papinkworld_new_ic.ico" />
-    <None Remove="Ressource\papinkworld_new_img.png" />
     <None Remove="Ressource\pixiv.png" />
     <None Remove="Ressource\pixivv.png" />
     <None Remove="Ressource\sergequadrado-announcement-sound-4-21464.mp3" />
@@ -184,6 +184,10 @@
     </None>
     <None Update="json\Annonces.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Ressource\papinkworld_new_img.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
     </None>
   </ItemGroup>
 
