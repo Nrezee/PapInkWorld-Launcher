@@ -9,6 +9,7 @@ namespace Launcher
     /// </summary>
     public partial class App : Application
     {
+
     }
 
 }

@@ -9,10 +9,10 @@ namespace Launcher
 {
     internal class DataBaseManager
     {
-        public static void SQLQueriesSelect(string attribut, string table, int id)
+        public static void SQLQueriesSelect(string attribut, string table, int id, bool isInteger)
         {
 
-            using var connection = new SqliteConnection("Data Source=DataBaseManager/papinkworld_launcher.db");
+            using var connection = new SqliteConnection($"Data Source={MainWindow.fichierAppDate}");
 
             connection.Open();
 
@@ -31,7 +31,14 @@ namespace Launcher
 
             while (reader.Read())
             {
-                SettingsandInfos.SQLReturnValueInt = reader.GetInt32(0);
+                if (isInteger)
+                {
+                    SettingsandInfos.SQLReturnValueInt = reader.GetInt32(0);
+                }
+                else
+                {
+                    SettingsandInfos.SQLReturnValueString = reader.GetString(0);
+                }
                 
             }
             
@@ -40,7 +47,7 @@ namespace Launcher
 
         public static void SQLQueriesUpdate(string attribut, int? newIntValue, string? newStringValue, string table, int id)
         {
-            using var connection = new SqliteConnection("Data Source=DataBaseManager/papinkworld_launcher.db");
+            using var connection = new SqliteConnection($"Data Source={MainWindow.fichierAppDate}");
 
             connection.Open();
 
