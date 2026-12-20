@@ -1,82 +1,100 @@
-﻿using System.Drawing;
-using System.Drawing.Printing;
-using System.Reflection;
-using System.Text;
-using System.Text.Json;
+﻿
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Media.Effects;
 using System.Diagnostics;
+using Microsoft.Data.Sqlite;
 
 namespace Launcher
 {
+
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Fenêtre principale
     /// </summary>
     public partial class MainWindow : Window
     {
-
+        //Création de bordures
         private Border BordureGrdFermer = new Border();
         private Border BordureGrdLiens = new Border();
 
         private Border BordureBtnAfficherPlus = new Border();
 
+        //Création de variables contenant des informations issues d'un JSON file.
         public static string? info1Actualites;
         public static string? info2Actualites;
 
         public static string? info1Annonces;
         public static string? info2Annonces;
 
+        //Déclaration d'une variable contenant le chemin vers le fichier .db SQLite dans AppData
         public static string fichierAppDate;
 
+        
         bool continuer;
 
+        /// <summary>
+        /// Instance afin d'utiliser les variables issues de MainWindow dans d'autres fichier .cs
+        /// </summary>
         public static MainWindow Instance;
         public MainWindow()
         {
             InitializeComponent();
 
             Instance = this;
-      
+
+            //Mise en place de l'icone de la fenêtre
             Uri iconUri = new Uri("pack://application:,,,/Ressource/papinkworld_new_ic.ico", UriKind.RelativeOrAbsolute);
             this.Icon = BitmapFrame.Create(iconUri);
 
+            // Jouer en boucle la vidéo en background de la fenêtre
             fondVideo.Play();
 
+            //Récupération des données des fichiers .json
             API.RecupActualites();
             API.RecupAnnonces();
             RecupVersion();
 
             lblAnnonces_MouseDoubleClick(null, null);
 
+          
             BeforeSlideImage();
 
             continuer = true;
             SlideAuto();
 
+            //Création du fichier .db dans AppData s'il n'existe pas. L'arborescence est aussi crée.
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
             string dossierAppData = System.IO.Path.Combine(appData, "Nurezee Studios");
             Directory.CreateDirectory(dossierAppData);
+
             string dossierDBAppData = System.IO.Path.Combine(dossierAppData, "DataBaseManager");
             Directory.CreateDirectory(dossierDBAppData);
+
             fichierAppDate = System.IO.Path.Combine(dossierDBAppData, "papinkworld_launcher.db");
 
+            //SI le fichier .db n'existe pas...
             if (!System.IO.File.Exists(fichierAppDate))
             {
-                System.IO.File.Copy(@"DataBaseManager\papinkworld_launcher.db", fichierAppDate);
+                DataBaseManager.SQLQueriesCreateTables();
             }
         }
 
-
+        /// <summary>
+        /// Création d'une bordure et d'une animation autour d'un composant graphique au survol.
+        /// </summary>
+        /// <param name="correct"></param>
+        /// <param name="width"></param>
+        /// <param name="height"></param>
+        /// <param name="couleur"></param>
+        /// <param name="laGrid"></param>
+        /// <param name="colonne"></param>
+        /// <param name="ligne"></param>
         private void EffetBordureFermer(bool correct, int width, int height, System.Windows.Media.Color couleur,  Grid laGrid, int? colonne, int? ligne)
         {
 
@@ -90,8 +108,7 @@ namespace Launcher
 
             
 
-            try
-            {
+            
                 if (laGrid != null && colonne != null && colonne >= 0 && ligne != null && ligne >= 0)
                 {
                     if (!laGrid.Children.Contains(BordureGrdFermer))
@@ -109,8 +126,8 @@ namespace Launcher
                     this.RegisterName(BordureGrdFermer.Name, BordureGrdFermer);
 
                 }
-            }
-            catch { }
+            
+            
 
             if(correct)
             {
@@ -122,8 +139,19 @@ namespace Launcher
             }
         }
 
+        /// <summary>
+        /// Création d'une bordure et d'une animation autour d'un composant graphique au survol.
+        /// </summary>
+        /// <param name="correct"></param>
+        /// <param name="width"></param>
+        /// <param name="height"></param>
+        /// <param name="couleur"></param>
+        /// <param name="laGrid"></param>
+        /// <param name="colonne"></param>
+        /// <param name="ligne"></param>
         private void EffetBordureLiens(bool correct, int width, int height, System.Windows.Media.Color couleur, Grid laGrid, int? colonne, int? ligne)
         {
+            //Propriétés de la bordure.
 
             BordureGrdLiens.Width = width;
             BordureGrdLiens.Height = height;
@@ -135,8 +163,8 @@ namespace Launcher
 
 
 
-            try
-            {
+            
+            //Ajouter la bordure à la Grid correspondante.
                 if (laGrid != null && colonne != null && colonne >= 0 && ligne != null && ligne >= 0)
                 {
                     if (!laGrid.Children.Contains(BordureGrdLiens))
@@ -155,8 +183,8 @@ namespace Launcher
 
 
                 }
-            }
-            catch { }
+            
+            
 
             if (correct)
             {
@@ -168,6 +196,16 @@ namespace Launcher
             }
         }
 
+        /// <summary>
+        /// Création d'une bordure et d'une animation autour d'un composant graphique au survol.
+        /// </summary>
+        /// <param name="correct"></param>
+        /// <param name="width"></param>
+        /// <param name="height"></param>
+        /// <param name="couleur"></param>
+        /// <param name="laGrid"></param>
+        /// <param name="colonne"></param>
+        /// <param name="ligne"></param>
         private void EffetBordureAfficherPlus(bool correct, int width, int height, string couleur, Grid laGrid, int? colonne, int? ligne)
         {
             var brush = (System.Windows.Media.Color)(System.Windows.Media.ColorConverter.ConvertFromString(couleur));
@@ -183,8 +221,7 @@ namespace Launcher
 
 
 
-            try
-            {
+           
                 if (laGrid != null && colonne != null && colonne >= 0 && ligne != null && ligne >= 0)
                 {
                     if (!laGrid.Children.Contains(BordureBtnAfficherPlus))
@@ -203,8 +240,7 @@ namespace Launcher
 
 
                 }
-            }
-            catch { }
+           
 
             if (correct)
             {
@@ -218,32 +254,43 @@ namespace Launcher
 
         
 
-
+        /// <summary>
+        /// Initialisation du Blur et de la position des images.
+        /// </summary>
         private void BeforeSlideImage()
         {
-            
+            //Effet de flou à 0.
             imgSuivante.Effect = new BlurEffect { Radius = 0 };
             imgActuelle.Effect = new BlurEffect { Radius = 0 };
             imgPrecedente.Effect = new BlurEffect { Radius = 0 };
 
+            //Position prédéterminée afin de les faire glisser sur l'axe x.
             imgSuivante.RenderTransform = new TranslateTransform(400, 0);
             imgActuelle.RenderTransform = new TranslateTransform(0, 0);
             imgPrecedente.RenderTransform = new TranslateTransform(-400, 0);
 
+            //Initialisation des ressources des images.
             imgSuivante.Source = new BitmapImage(new Uri("pack://application:,,,/Ressource/dev_preview_copy.png"));
             imgPrecedente.Source = new BitmapImage(new Uri("pack://application:,,,/Ressource/studio_gold.png"));
    
         }
 
+        /// <summary>
+        /// Module réalisant le défilement des images.
+        /// </summary>
         private void SlideImagesAnimationL()
+            
         {
+            //Récupération des positions des images
             TranslateTransform slideSuivante = (TranslateTransform)imgSuivante.RenderTransform;
             TranslateTransform slideActuelle = (TranslateTransform)imgActuelle.RenderTransform;
 
+            //Récupération de l'effet de flou des images
             BlurEffect blurActuelle = (BlurEffect)imgActuelle.Effect;
             BlurEffect blurSuivante = (BlurEffect)imgSuivante.Effect;
             BlurEffect blurPrecedente = (BlurEffect)imgPrecedente.Effect;
 
+            //Translation fluide des images.
             DoubleAnimation AnimationActuelle = new DoubleAnimation();
             AnimationActuelle.From = 0;
             AnimationActuelle.To = -400;
@@ -254,6 +301,7 @@ namespace Launcher
             AnimationSuivante.To = 0;
             AnimationSuivante.Duration = new Duration(TimeSpan.FromSeconds(0.20));
 
+            //Effet de flou fluide et léger.
             DoubleAnimation AnimationBlur = new DoubleAnimation();
             AnimationBlur.From = 0;
             AnimationBlur.To = 15;
@@ -276,6 +324,9 @@ namespace Launcher
             imgSuivante = temp;
         }
 
+        /// <summary>
+        /// Module réalisant le défilement des images de droite à gauche.
+        /// </summary>
         private void SlideImagesAnimationR()
         {
             TranslateTransform slidePrecedente = (TranslateTransform)imgPrecedente.RenderTransform;
@@ -318,6 +369,10 @@ namespace Launcher
             imgPrecedente = temp;
         }
 
+        /// <summary>
+        /// Animation sur l'opacité du bouton au survol de gauche à droite.
+        /// </summary>
+        /// <param name="fleche"></param>
         private void AnimationFlecheOn(Button fleche)
         {
             double debut = (double)(fleche.GetValue(UIElement.OpacityProperty));
@@ -330,6 +385,10 @@ namespace Launcher
             fleche.BeginAnimation(OpacityProperty, Animation, HandoffBehavior.SnapshotAndReplace);
         }
 
+        /// <summary>
+        /// Animation sur l'opacité du bouton au survol.
+        /// </summary>
+        /// <param name="fleche"></param>
         private void AnimationFlecheOff(Button fleche)
         {
             double debut = (double)(fleche.GetValue(UIElement.OpacityProperty));
@@ -342,11 +401,19 @@ namespace Launcher
             fleche.BeginAnimation(OpacityProperty, Animation, HandoffBehavior.SnapshotAndReplace);
         }
 
+        //-------------------------------------------------------------------------------------------------------//
+
+        /// <summary>
+        /// Défilement automatique des images.
+        /// Le module n'est appelé qu'une seule fois
+        /// Une boucle réalise l'opération avec une attente async/await.
+        /// </summary>
         private async void SlideAuto()
         {
            
             while (continuer)
             {
+                //Attente de 5 secondes.
                 await Task.Delay(5000);
 
                 if (continuer)
@@ -356,6 +423,9 @@ namespace Launcher
             }
         }
 
+        /// <summary>
+        /// Récupération de l'information json sur la version du jeu PapInkWorld disponible.
+        /// </summary>
         private async void RecupVersion()
         {
             await API.RecupererVersionDisponible(3);
@@ -504,19 +574,28 @@ namespace Launcher
             this.Cursor = Cursors.Arrow;
         }
 
+        /// <summary>
+        /// Ouverture d'une autre fenêtre.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnAfficherPlus_Click(object sender, RoutedEventArgs e)
         {
             var window = new SettingsandInfos();
             window.Owner = this;
-            
+
+            //Fenêtre positionnée au centre du parent.
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-            
+            //Ouverture.
             window.ShowDialog();
-
-            
         }
 
+        /// <summary>
+        /// Liens de redirection.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnYoutube_Click(object sender, RoutedEventArgs e)
         {
             var url = ("https://www.youtube.com/@nrezee");
@@ -567,18 +646,32 @@ namespace Launcher
             this.Cursor = Cursors.Arrow;
         }
 
-
+        /// <summary>
+        /// Réduction de fenêtre.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnReduire_Click(object sender, RoutedEventArgs e)
         {
             this.WindowState = WindowState.Minimized;
             
         }
 
+        /// <summary>
+        /// Fermeture de fenêtre.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnFermer_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
 
+        /// <summary>
+        /// Déplacement de la fenêtre.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Viewbox_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             this.DragMove();
