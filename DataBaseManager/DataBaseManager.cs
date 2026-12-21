@@ -9,6 +9,55 @@ namespace Launcher
 {
     internal class DataBaseManager
     {
+
+        public static void SQLQueriesCreateTables()
+        {
+            using var connection = new SqliteConnection($"Data Source={MainWindow.fichierAppDate}");
+
+            connection.Open();
+
+            using var command = connection.CreateCommand();
+
+            command.CommandText = """
+
+                    CREATE TABLE IF NOT EXISTS Settings (
+                        ID INTEGER PRIMARY KEY,
+                        OpenStart INTEGER NOT NULL)
+                    """;
+
+            command.ExecuteNonQuery();
+
+            using var command2 = connection.CreateCommand();
+
+            command2.CommandText = """
+                    
+                    CREATE TABLE IF NOT EXISTS GameFilesLocation(
+                        ID INTEGER PRIMARY KEY,
+                        Location TEXT)
+                    """;
+            command2.ExecuteNonQuery();
+
+            using var command3 = connection.CreateCommand();
+
+            command3.CommandText = """
+
+                    INSERT INTO Settings (ID, OpenStart)
+                    VALUES (1, 0)
+                    """;
+            command3.ExecuteNonQuery();
+
+            using var command4 = connection.CreateCommand();
+
+            command4.CommandText = """
+
+                    INSERT INTO GameFilesLocation (ID, Location)
+                    VALUES (1, 'NotDefined')
+                    """;
+
+            command4.ExecuteNonQuery();
+
+
+        }
         public static void SQLQueriesSelect(string attribut, string table, int id, bool isInteger)
         {
 
