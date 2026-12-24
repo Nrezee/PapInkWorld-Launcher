@@ -281,7 +281,10 @@ namespace Launcher
 
                     lblDesinstaller.IsEnabled = false;
                     lblOuvrirDossier.IsEnabled = false;
+                    cbxDemarrage.SelectedIndex = 1;
+                    cbxDemarrage.IsEnabled = false;
 
+                    DataBaseManager.SQLQueriesUpdate("Location", null, "NotDefined", "GameFilesLocation", 1);
                     PapInkWorldInfosNone();
                     Modules.AnimationBdrBBrushProperty(bdrCheminDossier, Colors.DarkGray);
                     Modules.AnimationBdrBBrushProperty(bdrLocaliserJeu, Colors.DarkGray);
