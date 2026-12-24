@@ -429,7 +429,7 @@
 
                                     <Label Grid.Column="0" Margin="10,0" FontFamily="/Launcher;component/Fonts/#Quicksand" FontWeight="SemiBold" Foreground="White" Content="Start Nurezee Studios Launcher&#x0a;when the computer turns on " Grid.Row="1" Grid.RowSpan="2" ></Label>
 
-                                    <ComboBox  Style="{StaticResource HoYoComboBox}" SelectedIndex="1" IsEnabled="False"  x:Name="cbxDemarrage" Grid.Row="1" Width="100"  BorderThickness="0" Grid.Column="1" Height="25" Margin="0,6,-160,0" HorizontalAlignment="Right" VerticalAlignment="Top"  FontFamily="Quicksand Light" FontWeight="SemiBold" SelectionChanged="cbxDemarrage_SelectionChanged">
+                                    <ComboBox  Style="{StaticResource HoYoComboBox}" IsEnabled="False"  x:Name="cbxDemarrage" Grid.Row="1" Width="100"  BorderThickness="0" Grid.Column="1" Height="25" Margin="0,6,-160,0" HorizontalAlignment="Right" VerticalAlignment="Top"  FontFamily="Quicksand Light" FontWeight="SemiBold" SelectionChanged="cbxDemarrage_SelectionChanged">
 
                                     <ComboBoxItem Content="Yes"/>
                                     <ComboBoxItem Content="No"/>

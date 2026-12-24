@@ -176,9 +176,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="DataBaseManager\papinkworld_launcher.db">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="json\Actualites.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

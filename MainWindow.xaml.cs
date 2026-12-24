@@ -122,9 +122,6 @@ namespace Launcher
                     Grid.SetColumn(BordureGrdFermer, column);
                     Grid.SetRow(BordureGrdFermer, row);
 
-
-                    this.RegisterName(BordureGrdFermer.Name, BordureGrdFermer);
-
                 }
             
             
@@ -178,10 +175,6 @@ namespace Launcher
                     Grid.SetColumn(BordureGrdLiens, column);
                     Grid.SetRow(BordureGrdLiens, row);
 
-
-                    this.RegisterName(BordureGrdLiens.Name, BordureGrdLiens);
-
-
                 }
             
             
@@ -234,10 +227,6 @@ namespace Launcher
 
                     Grid.SetColumn(BordureBtnAfficherPlus, column);
                     Grid.SetRow(BordureBtnAfficherPlus, row);
-
-
-                    this.RegisterName(BordureBtnAfficherPlus.Name, BordureBtnAfficherPlus);
-
 
                 }
            

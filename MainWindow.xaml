@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Launcher"
         mc:Ignorable="d"
-        Title="MainWindow" WindowStyle="None" Height="720" Width="1280" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" MinHeight="720"  MinWidth="1280" MaxHeight="720" MaxWidth="1280">
+        Title="MainWindow" AllowsTransparency="True" Background="Transparent" WindowStyle="None" Height="720" Width="1280" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" MinHeight="720"  MinWidth="1280" MaxHeight="720" MaxWidth="1280">
     <Window.Resources>
         <Style x:Key="FocusVisual">
             <Setter Property="Control.Template">
@@ -60,16 +60,30 @@
 
     <Grid>
 
-        <MediaElement x:Name="fondVideo" Source="Ressource/fondvideo.mp4"   RenderTransformOrigin="0.5,0.5" LoadedBehavior="Play"  Stretch="UniformToFill" UnloadedBehavior="Manual" MediaEnded="fondVideo_MediaEnded" >
-            <MediaElement.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </MediaElement.RenderTransform>
-        </MediaElement>
+
+        <Border x:Name="border" BorderThickness="1" BorderBrush="Transparent" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Grid>
+                <Border Name="mask" Background="#503c50" CornerRadius="{Binding ElementName=border, Path=CornerRadius}"/>
+                <Grid>
+                    <Grid.OpacityMask>
+                        <VisualBrush Visual="{Binding ElementName=mask}"/>
+                    </Grid.OpacityMask>
+                    
+                    <MediaElement x:Name="fondVideo" Source="Ressource/fondvideo.mp4"   RenderTransformOrigin="0.5,0.5" LoadedBehavior="Play"  Stretch="UniformToFill" UnloadedBehavior="Manual" MediaEnded="fondVideo_MediaEnded" >
+                        <MediaElement.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform/>
+                            </TransformGroup>
+                        </MediaElement.RenderTransform>
+                    </MediaElement>
+                </Grid>
+            </Grid>
+        </Border>
+
+
     
         
         <Viewbox Stretch="Uniform" MouseLeftButtonDown="Viewbox_MouseLeftButtonDown">
